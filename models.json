@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1795535910138,
+  "updatedAt": 1796132175482,
   "rows": [
     {
       "id": "A1",
@@ -6078,43 +6078,6 @@
       "imageOverride": "AT45"
     },
     {
-      "id": "AT5P",
-      "manufacturer": "AIR TRACTOR",
-      "name": "AT-501",
-      "manufacturers": [
-        "AIR TRACTOR AT-501"
-      ],
-      "description": "The AIR TRACTOR AT-501 is an agricultural aircraft designed for precision aerial application, known for its robust construction and reliability.",
-      "landingGear": "Tailwheel",
-      "wingPos": "Low wing",
-      "type": "L",
-      "engNum": 1,
-      "engType": "P",
-      "wtc": "L",
-      "rareness": 1400,
-      "num": 1,
-      "xp": 8000,
-      "firstFlight": 1986,
-      "wingspan": 15.2,
-      "length": 9.9,
-      "height": 3,
-      "ceiling": 36000,
-      "mtow": 2900,
-      "seats": 1,
-      "range": 700,
-      "maxSpeed": 136,
-      "cardCategory": "ultra",
-      "ftea": 0,
-      "images": [
-        "AT3P",
-        "RV7"
-      ],
-      "markers": [
-        "P28A"
-      ],
-      "imageOverride": "AT3P"
-    },
-    {
       "id": "AT5T",
       "manufacturer": "AIR TRACTOR",
       "name": "AT-502",
@@ -8015,43 +7978,6 @@
       "markers": [
         "B407"
       ]
-    },
-    {
-      "id": "B461",
-      "manufacturer": "BRITISH AEROSPACE",
-      "name": "BAe-146-100",
-      "manufacturers": [
-        "BRITISH AEROSPACE BAe-146-100",
-        "BRITISH AEROSPACE BAe-146-100 Statesman"
-      ],
-      "description": "The BRITISH AEROSPACE BAe-146-100 is a regional airliner, recognized for its quiet operation and short takeoff and landing capabilities, making it ideal for city airports.",
-      "landingGear": "Tricycle",
-      "wingPos": "High wing",
-      "type": "L",
-      "engNum": 4,
-      "engType": "J",
-      "wtc": "M",
-      "rareness": 1400,
-      "num": 1,
-      "xp": 8000,
-      "firstFlight": 1981,
-      "wingspan": 26.3,
-      "length": 26.2,
-      "height": 8.6,
-      "ceiling": 35000,
-      "mtow": 38100,
-      "seats": 70,
-      "range": 2090,
-      "maxSpeed": 426,
-      "cardCategory": "ultra",
-      "ftea": 0,
-      "images": [
-        "RJ1H"
-      ],
-      "markers": [
-        "P1"
-      ],
-      "imageOverride": "B462"
     },
     {
       "id": "B462",
@@ -47146,42 +47072,6 @@
       ]
     },
     {
-      "id": "PL4",
-      "manufacturer": "PAZMANY",
-      "name": "PL-4",
-      "manufacturers": [
-        "PAZMANY PL-4"
-      ],
-      "description": "The Pazmany PL-4 is a homebuilt aircraft designed for amateur construction. Known for its simplicity and efficiency, it offers aviation enthusiasts a hands-on experience in building and flying.",
-      "landingGear": "Tailwheel",
-      "wingPos": "Low wing",
-      "type": "L",
-      "engNum": 1,
-      "engType": "P",
-      "wtc": "L",
-      "rareness": 1400,
-      "num": 1,
-      "xp": 8000,
-      "firstFlight": 1972,
-      "wingspan": 8.13,
-      "length": 5.04,
-      "height": 1.7,
-      "ceiling": 13000,
-      "mtow": 390,
-      "seats": 1,
-      "range": 300,
-      "maxSpeed": 109,
-      "cardCategory": "ultra",
-      "ftea": 0,
-      "images": [
-        "U15",
-        "C172"
-      ],
-      "markers": [
-        "P28A"
-      ]
-    },
-    {
       "id": "PLUS",
       "manufacturer": "TAYLORCRAFT",
       "name": "Auster 1",
@@ -64407,6 +64297,8 @@
     "A21n",
     "C280",
     "Cl60",
-    "Sr20"
+    "Sr20",
+    "182",
+    "PL4"
   ]
 }
