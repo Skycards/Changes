@@ -19,9 +19,13 @@ import discord_notify as dn
 import git_sync as gs
 import requests
 
-# Kept byte-identical to the previous curl-based requests so the upstream API
-# sees no behavior change.
-HEADERS = {"User-Agent": "GitHub-Actions/1.0", "X-Client-Version": "3.0.0"}
+# Since 2.4.0 the app sends X-App-Language on every API call, always "en" in
+# production builds, so we send it too.
+HEADERS = {
+    "User-Agent": "GitHub-Actions/1.0",
+    "X-Client-Version": "3.0.0",
+    "X-App-Language": "en",
+}
 
 
 def format_json(raw_text, path):
