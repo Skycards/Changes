@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796132175482,
+  "updatedAt": 1796377530169,
   "rows": [
     {
       "id": "A1",
@@ -8425,13 +8425,10 @@
       "maxSpeed": 545,
       "cardCategory": "ultra",
       "ftea": 0,
-      "images": [
-        "B744",
-        "K35R"
-      ],
       "markers": [
         "K35R"
-      ]
+      ],
+      "imageOverride": "K35R"
     },
     {
       "id": "B712",
