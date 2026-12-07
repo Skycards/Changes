@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796633580213,
+  "updatedAt": 1796652962896,
   "rows": [
     {
       "id": "A1",
@@ -6698,6 +6698,48 @@
       ]
     },
     {
+      "id": "ATLA",
+      "manufacturer": "DASSAULT",
+      "name": "1150 Atlantic",
+      "manufacturers": [
+        "BREGUET 1150 Atlantic",
+        "DASSAULT 1150 Atlantic",
+        "DASSAULT Atlantique 2"
+      ],
+      "description": "The Dassault-Breguet 1150 Atlantic is a maritime patrol aircraft developed for NATO navies, specializing in anti-submarine warfare, reconnaissance, and surveillance, with a distinctive tail boom and long-serving European operational history.",
+      "landingGear": "Tricycle",
+      "wingPos": "Mid wing",
+      "wingShape": "Tapered",
+      "type": "L",
+      "engNum": 2,
+      "engType": "T",
+      "wtc": "M",
+      "rareness": 1363,
+      "num": 0,
+      "xp": 7815,
+      "firstFlight": 1961,
+      "wingspan": 37.4,
+      "length": 31.6,
+      "height": 10.9,
+      "ceiling": 30000,
+      "mtow": 46200,
+      "seats": 12,
+      "range": 4897,
+      "maxSpeed": 350,
+      "cardCategory": "ultra",
+      "ftea": 0.0021805279046169454,
+      "fallbackImage": "SF34",
+      "fallbackMarker": "C295",
+      "military": true,
+      "imageOverride": "SF34",
+      "images": [
+        "SF34"
+      ],
+      "markers": [
+        "C295"
+      ]
+    },
+    {
       "id": "ATP",
       "manufacturer": "BRITISH AEROSPACE",
       "name": "ATP",
@@ -9413,6 +9455,45 @@
       "maxSpeed": 490,
       "cardCategory": "uncommon",
       "ftea": 59.98620364028412
+    },
+    {
+      "id": "B74S",
+      "manufacturer": "BOEING",
+      "name": "747SP",
+      "manufacturers": [
+        "BOEING 747SP"
+      ],
+      "description": "The Boeing 747SP was a shortened, long-range variant of the iconic jumbo jet, developed for nonstop intercontinental routes and known for its distinctive proportions, higher performance, and niche airline service.",
+      "landingGear": "Tricycle",
+      "wingPos": "Low wing",
+      "wingShape": "Swept back",
+      "type": "L",
+      "engNum": 4,
+      "engType": "J",
+      "wtc": "H",
+      "rareness": 1538,
+      "num": 0,
+      "xp": 8690,
+      "firstFlight": 1975,
+      "wingspan": 59.6,
+      "length": 55.9,
+      "height": 20.1,
+      "ceiling": 45100,
+      "mtow": 318000,
+      "seats": 331,
+      "range": 5830,
+      "maxSpeed": 528,
+      "cardCategory": "ultra",
+      "ftea": 0.0003763606354642313,
+      "fallbackImage": "B741",
+      "fallbackMarker": "B741",
+      "imageOverride": "B741",
+      "images": [
+        "B741"
+      ],
+      "markers": [
+        "B741"
+      ]
     },
     {
       "id": "B752",
@@ -38378,15 +38459,15 @@
       "maxSpeed": 130,
       "cardCategory": "ultra",
       "ftea": 0.02900554921359716,
-      "fallbackImage": "P28A",
-      "fallbackMarker": "P28A",
+      "fallbackImage": "TEX2",
+      "fallbackMarker": "TEX2",
       "military": true,
-      "imageOverride": "P28A",
+      "imageOverride": "TEX2",
       "images": [
-        "P28A"
+        "TEX2"
       ],
       "markers": [
-        "P28A"
+        "TEX2"
       ]
     },
     {
@@ -38435,6 +38516,47 @@
       ],
       "markers": [
         "AA5"
+      ]
+    },
+    {
+      "id": "L90",
+      "manufacturer": "VALMET",
+      "name": "L-90 Redigo",
+      "manufacturers": [
+        "AERMACCHI M-290TP Redigo",
+        "VALMET L-90TP Redigo"
+      ],
+      "description": "The Valmet L-90 Redigo was a Finnish turboprop trainer and light liaison aircraft developed from earlier Valmet designs, noted for its rugged utility role and limited production history.",
+      "landingGear": "Tricycle",
+      "wingPos": "Low wing",
+      "wingShape": "Tapered rear",
+      "type": "L",
+      "engNum": 1,
+      "engType": "T",
+      "wtc": "L",
+      "rareness": 1545,
+      "num": 0,
+      "xp": 8725,
+      "firstFlight": 1986,
+      "wingspan": 10.6,
+      "length": 8.53,
+      "height": 3.2,
+      "ceiling": 25000,
+      "mtow": 1900,
+      "seats": 4,
+      "range": 756,
+      "maxSpeed": 224,
+      "cardCategory": "ultra",
+      "ftea": 0.00035211079401319123,
+      "fallbackImage": "TEX2",
+      "fallbackMarker": "TEX2",
+      "military": true,
+      "imageOverride": "TEX2",
+      "images": [
+        "TEX2"
+      ],
+      "markers": [
+        "TEX2"
       ]
     },
     {
@@ -53636,6 +53758,39 @@
       ]
     },
     {
+      "id": "S401",
+      "manufacturer": "SCALED",
+      "name": "401 Sierra",
+      "description": "Scaled 401 Sierra is a Scaled Composites experimental demonstrator built as a flexible research platform, echoing tactical-jet styling while exploring rapid development, economical construction, and adaptable flight-test roles.",
+      "wingPos": "Low wing",
+      "wingShape": "Swept back",
+      "type": "L",
+      "engNum": 1,
+      "engType": "J",
+      "wtc": "L",
+      "rareness": 1700,
+      "num": 0,
+      "xp": 9500,
+      "firstFlight": 2017,
+      "wingspan": 11.6,
+      "length": 11.6,
+      "ceiling": 30000,
+      "mtow": 3630,
+      "seats": 1,
+      "maxSpeed": 397,
+      "cardCategory": "ultra",
+      "ftea": 0.00007451801116184678,
+      "fallbackImage": "SF50",
+      "fallbackMarker": "G91",
+      "imageOverride": "SF50",
+      "images": [
+        "SF50"
+      ],
+      "markers": [
+        "G91"
+      ]
+    },
+    {
       "id": "S45",
       "manufacturer": "PARTENAIR",
       "name": "Mystere",
@@ -54471,6 +54626,44 @@
       ],
       "markers": [
         "P28A"
+      ]
+    },
+    {
+      "id": "SA37",
+      "manufacturer": "SCHWEIZER",
+      "name": "Condor",
+      "manufacturers": [
+        "SCHWEIZER RG-8 Condor",
+        "SCHWEIZER SA-2-37 Condor"
+      ],
+      "description": "The Schweizer Condor was an American high-performance sailplane created as a competition demonstrator, combining metal construction with refined soaring aerodynamics and reflecting Schweizer’s postwar ambitions beyond training gliders.",
+      "wingPos": "Low wing",
+      "type": "L",
+      "engNum": 1,
+      "engType": "P",
+      "wtc": "L",
+      "rareness": 1530,
+      "num": 0,
+      "xp": 8650,
+      "firstFlight": 1982,
+      "wingspan": 17.2,
+      "length": 8.5,
+      "height": 2.4,
+      "ceiling": 14000,
+      "mtow": 1860,
+      "seats": 2,
+      "range": 435,
+      "maxSpeed": 117,
+      "cardCategory": "ultra",
+      "ftea": 0.0004084149543378995,
+      "fallbackImage": "AS14",
+      "fallbackMarker": "A5",
+      "imageOverride": "AS14",
+      "images": [
+        "AS14"
+      ],
+      "markers": [
+        "A5"
       ]
     },
     {
@@ -57450,6 +57643,43 @@
       ],
       "markers": [
         "P28A"
+      ]
+    },
+    {
+      "id": "SPIR",
+      "manufacturer": "QUESTAIR",
+      "name": "Spirit",
+      "manufacturers": [
+        "QUESTAIR Spirit"
+      ],
+      "description": "The Questair Spirit is a compact kitbuilt sport aircraft derived from the high-performance Venture, offering retractable-gear speed in a simplified two-seat design aimed at private builders and efficient personal flying.",
+      "landingGear": "Tricycle",
+      "wingPos": "Low wing",
+      "type": "L",
+      "engNum": 1,
+      "engType": "P",
+      "wtc": "L",
+      "rareness": 1486,
+      "num": 0,
+      "xp": 8430,
+      "firstFlight": 1991,
+      "wingspan": 8.3,
+      "length": 4.9,
+      "height": 2.2,
+      "mtow": 910,
+      "seats": 3,
+      "range": 1025,
+      "maxSpeed": 196,
+      "cardCategory": "ultra",
+      "ftea": 0.0006344178082191781,
+      "fallbackImage": "AAT3",
+      "fallbackMarker": "AAT3",
+      "imageOverride": "AAT3",
+      "images": [
+        "AAT3"
+      ],
+      "markers": [
+        "AAT3"
       ]
     },
     {
@@ -62206,6 +62436,47 @@
       ],
       "markers": [
         "P28A"
+      ]
+    },
+    {
+      "id": "TU16",
+      "manufacturer": "TUPOLEV",
+      "name": "Tu-16",
+      "manufacturers": [
+        "TUPOLEV Tu-16",
+        "XIAN H-6"
+      ],
+      "description": "The Tupolev Tu-16 was a Soviet jet bomber that became a foundation for maritime strike, reconnaissance, and electronic warfare variants, shaping Cold War air power across several allied air forces.",
+      "landingGear": "Tricycle",
+      "wingPos": "Mid wing",
+      "wingShape": "Swept back",
+      "type": "L",
+      "engNum": 2,
+      "engType": "J",
+      "wtc": "M",
+      "rareness": 1116,
+      "num": 0,
+      "xp": 6580,
+      "firstFlight": 1952,
+      "wingspan": 33,
+      "length": 34.8,
+      "height": 10.4,
+      "ceiling": 42000,
+      "mtow": 79000,
+      "seats": 7,
+      "range": 3900,
+      "maxSpeed": 570,
+      "cardCategory": "ultra",
+      "ftea": 0.02560495941146626,
+      "fallbackImage": "B738",
+      "fallbackMarker": "B738",
+      "military": true,
+      "imageOverride": "B738",
+      "images": [
+        "B738"
+      ],
+      "markers": [
+        "B738"
       ]
     },
     {
