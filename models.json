@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796652962896,
+  "updatedAt": 1796658111047,
   "rows": [
     {
       "id": "A1",
@@ -6728,15 +6728,15 @@
       "maxSpeed": 350,
       "cardCategory": "ultra",
       "ftea": 0.0021805279046169454,
-      "fallbackImage": "SF34",
-      "fallbackMarker": "C295",
+      "fallbackImage": "P3",
+      "fallbackMarker": "P3",
       "military": true,
-      "imageOverride": "SF34",
+      "imageOverride": "P3",
       "images": [
-        "SF34"
+        "P3"
       ],
       "markers": [
-        "C295"
+        "P3"
       ]
     },
     {
@@ -62468,15 +62468,15 @@
       "maxSpeed": 570,
       "cardCategory": "ultra",
       "ftea": 0.02560495941146626,
-      "fallbackImage": "B738",
-      "fallbackMarker": "B738",
+      "fallbackImage": "B1",
+      "fallbackMarker": "B1",
       "military": true,
-      "imageOverride": "B738",
+      "imageOverride": "B1",
       "images": [
-        "B738"
+        "B1"
       ],
       "markers": [
-        "B738"
+        "B1"
       ]
     },
     {
