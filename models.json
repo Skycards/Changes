@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796658111047,
+  "updatedAt": 1796887978909,
   "rows": [
     {
       "id": "A1",
@@ -65743,6 +65743,31 @@
       "markers": [
         "XAIR"
       ]
+    },
+    {
+      "id": "WRFL",
+      "name": "Wright Flyer",
+      "manufacturers": [
+        "Wright Flyer",
+        "Kitty Hawk",
+        "Flyer I",
+        "1903 Flyer"
+      ],
+      "description": "The Wright Flyer was the pioneering powered aircraft flown by the Wright brothers at Kitty Hawk, proving controlled, sustained flight and marking the beginning of practical aviation history.",
+      "type": "L",
+      "engNum": 2,
+      "engType": "P",
+      "rareness": 1400,
+      "xp": 8000,
+      "firstFlight": 1903,
+      "wingspan": 12.3,
+      "length": 6.43,
+      "height": 2.7,
+      "ceiling": 30,
+      "mtow": 340,
+      "seats": 1,
+      "maxSpeed": 26,
+      "cardCategory": "historical"
     },
     {
       "id": "WT10",
