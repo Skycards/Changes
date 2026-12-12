@@ -243,9 +243,9 @@ def _haversine_km(a, b):
 
 
 _COMPASS = ("N", "NE", "E", "SE", "S", "SW", "W", "NW")
-_COMPASS_WORDS = {"N": "North ⬆️", "NE": "Northeast ↗️", "E": "East ➡️",
-                  "SE": "Southeast ↘️", "S": "South ⬇️", "SW": "Southwest ↙️",
-                  "W": "West ⬅️", "NW": "Northwest ↖️"}
+_COMPASS_WORDS = {"N": "North ↑", "NE": "Northeast ↗", "E": "East →",
+                  "SE": "Southeast ↘", "S": "South ↓", "SW": "Southwest ↙",
+                  "W": "West ←", "NW": "Northwest ↖"}
 
 
 def _compass(a, b):
@@ -260,7 +260,7 @@ def _compass(a, b):
 
 
 def _position_line(old, new, km=None):
-    """"Position moved 20.2 km Southwest ↙️: OLD → NEW"; km defaults to the
+    """"Position moved 20.2 km Southwest ↙: OLD → NEW"; km defaults to the
     computed distance. Without both coordinates: "Position: OLD → NEW"."""
     coords = f"{_fmt_coords(old)} {ARROW} {_fmt_coords(new)}"
     if not (old and new):
