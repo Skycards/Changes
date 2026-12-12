@@ -1,9 +1,98 @@
 {
   "summary": {
-    "total_countries_with_differences": 0,
-    "total_added_airports": 0,
+    "total_countries_with_differences": 3,
+    "total_added_airports": 3,
     "total_removed_airports": 0,
-    "total_changed_airports": 0
+    "total_changed_airports": 2
   },
-  "countries": {}
+  "countries": {
+    "BW": {
+      "country_name": "Botswana",
+      "iso_code": "BW",
+      "fr24_count": 12,
+      "skycards_count": 9,
+      "difference": 3,
+      "added_airports": [
+        {
+          "name": "Ghanzi Airport",
+          "iata": "GNZ",
+          "icao": "FBGZ",
+          "placeCode": "BW"
+        },
+        {
+          "name": "Jwaneng Airport",
+          "iata": "JWA",
+          "icao": "FBJW",
+          "placeCode": "BW"
+        },
+        {
+          "name": "Orapa Airport",
+          "iata": "ORP",
+          "icao": "FBOR",
+          "placeCode": "BW"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 3,
+      "removed_count": 0,
+      "changed_count": 0
+    },
+    "ID": {
+      "country_name": "Indonesia",
+      "iso_code": "ID",
+      "fr24_count": 158,
+      "skycards_count": 158,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Pasir Pangarayan Airport",
+          "iata": "PPR",
+          "icao": "WIDE",
+          "placeCode": "ID",
+          "changes": {
+            "name": {
+              "old": "Pasir Pangaraan Airport",
+              "new": "Pasir Pangarayan Airport"
+            },
+            "icao": {
+              "old": "WIBG",
+              "new": "WIDE"
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1
+    },
+    "UZ": {
+      "country_name": "Uzbekistan",
+      "iso_code": "UZ",
+      "fr24_count": 18,
+      "skycards_count": 18,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Kokand Airport",
+          "iata": "OQN",
+          "icao": "UZFK",
+          "placeCode": "UZ",
+          "changes": {
+            "icao": {
+              "old": "UZKK",
+              "new": "UZFK"
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1
+    }
+  }
 }
