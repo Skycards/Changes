@@ -480,45 +480,46 @@ def _change_val(value):
 
 
 def _change_clause(field, old, new):
-    """One "old → new" clause for a changed airport's `changes` entry."""
+    """"Label: old → new" for one field of a changed airport's `changes`."""
     if field == "placeCode":
         if "-" in (old or "") and "-" in (new or ""):
             # Both sides state-qualified -> just the subdivision codes.
-            return (f"state {old.split('-', 1)[1]} {ARROW} "
+            return (f"State: {old.split('-', 1)[1]} {ARROW} "
                     f"{new.split('-', 1)[1]}")
-        return f"{_change_val(old)} {ARROW} {_change_val(new)}"
+        label = "Place" if "-" in (old or "") + (new or "") else "Country"
+        return f"{label}: {_change_val(old)} {ARROW} {_change_val(new)}"
     if field == "alt":
-        return f"elevation {_fmt_alt(old)} {ARROW} {_fmt_alt(new)}"
+        return f"Elevation: {_fmt_alt(old)} {ARROW} {_fmt_alt(new)}"
     if field == "name":
         quoted = lambda v: f'"{v}"' if v else _change_val(v)
-        return f"name {quoted(old)} {ARROW} {quoted(new)}"
-    return f"{field.upper()} {_change_val(old)} {ARROW} {_change_val(new)}"
+        return f"Name: {quoted(old)} {ARROW} {quoted(new)}"
+    return f"{field.upper()}: {_change_val(old)} {ARROW} {_change_val(new)}"
 
 
 def _position_clause(entry):
-    """"position OLD → NEW (20.2 km SW)" for a changed airport's position
+    """"Position: OLD → NEW (20.2 km SW)" for a changed airport's position
     entry; NEW is where the pin has to go."""
     old = _coords(entry.get("old") or {})
     new = _coords(entry.get("new") or {})
     km = entry.get("distance_km")
     km = km if isinstance(km, (int, float)) else None
-    return (f"position {_fmt_coords(old)} {ARROW} {_fmt_coords(new)}"
+    return (f"Position: {_fmt_coords(old)} {ARROW} {_fmt_coords(new)}"
             f"{_fmt_move(old, new, km)}")
 
 
 def _changed_line(r):
-    """`~` line for a changed airport: the _comparison_line lead plus one
-    comma-joined clause per differing field."""
+    """Lines for a changed airport: the `~` _comparison_line lead, then one
+    `\\- Label: old → new` sub-bullet per differing field (same layout as
+    the airports update's Updated section)."""
     changes = r.get("changes") or {}
     fields = [f for f in _CHANGE_CLAUSE_ORDER if f in changes]
-    # Future tracked fields still get a (generic) clause, after the known four.
+    # Future tracked fields still get a (generic) clause, after the known ones.
     fields += sorted(f for f in changes if f not in _CHANGE_CLAUSE_ORDER)
     clauses = [_position_clause(changes[f] or {}) if f == "position"
                else _change_clause(f, (changes[f] or {}).get("old"),
                                    (changes[f] or {}).get("new"))
                for f in fields]
-    line = _comparison_line(r, "~")
-    return f"{line}: {', '.join(clauses)}" if clauses else line
+    return [_comparison_line(r, "~")] + [f"  \\- {c}" for c in clauses]
 
 
 def _airport_idents(airports_data):
@@ -687,7 +688,7 @@ def format_comparison(old_diffs, new_diffs, old_iatas, new_iatas, link):
     if new_chg:
         parts += ["**To be updated** (new)",
                   render_geo(new_chg, place, name_key,
-                             lambda r: [_changed_line(r)], with_region=True), ""]
+                             _changed_line, with_region=True), ""]
     if new_rem:
         parts += ["**To be removed** (new)",
                   render_geo(new_rem, place, name_key,

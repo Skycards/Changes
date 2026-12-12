@@ -381,7 +381,7 @@ class ComparisonTest(unittest.TestCase):
         ap["lid"] = "TEB"
         new = {"countries": self._country("United States", "US", fr24=1, changed=[ap])}
         msg, _ = fc.format_comparison({"countries": {}}, new, set(), set(), "L")
-        self.assertIn("(`TEB`/`KTEB`/`TEB`): name", msg)
+        self.assertIn("(`TEB`/`KTEB`/`TEB`)\n      \\- Name", msg)
 
     def test_new_to_be_added_listed(self):
         old = {"countries": {}}
@@ -449,7 +449,7 @@ class ComparisonTest(unittest.TestCase):
         self.assertIn(
             "    ~ [McKinney National Airport]"
             "(<https://www.flightradar24.com/data/airports/DTX>) "
-            "(`DTX`/`KTKI`): IATA QQT → DTX", msg)
+            "(`DTX`/`KTKI`)\n      \\- IATA: QQT → DTX", msg)
         self.assertIn("1 to update", tldr)
 
     def test_updated_name_clause(self):
@@ -459,7 +459,7 @@ class ComparisonTest(unittest.TestCase):
             changed=[self._chg("New Name", "AMS", "EHAM",
                                {"name": {"old": "Old Name", "new": "New Name"}})])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
-        self.assertIn(': name "Old Name" → "New Name"', msg)
+        self.assertIn('\\- Name: "Old Name" → "New Name"', msg)
 
     def test_updated_state_move_groups_under_new_state(self):
         old = {"countries": {}}
@@ -472,7 +472,7 @@ class ComparisonTest(unittest.TestCase):
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
         self.assertIn("District of Columbia", msg)
         self.assertNotIn("Virginia", msg)
-        self.assertIn(": state VA → DC", msg)
+        self.assertIn("\\- State: VA → DC", msg)
 
     def test_updated_rename_and_move_multi_clause(self):
         old = {"countries": {}}
@@ -485,7 +485,7 @@ class ComparisonTest(unittest.TestCase):
                                 "iata": {"old": "QQT", "new": "DTX"}},
                                "US-TX")])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
-        self.assertIn(": IATA QQT → DTX, state VA → TX", msg)
+        self.assertIn("\\- IATA: QQT → DTX\n      \\- State: VA → TX", msg)
 
     def test_updated_unknown_field_renders_generic_clause(self):
         # A future tracked field still gets a clause, after the known four.
@@ -496,7 +496,7 @@ class ComparisonTest(unittest.TestCase):
                                {"city": {"old": "Old Town", "new": "New Town"},
                                 "iata": {"old": "QRT", "new": "RTM"}})])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
-        self.assertIn(": IATA QRT → RTM, CITY Old Town → New Town", msg)
+        self.assertIn("\\- IATA: QRT → RTM\n    \\- CITY: Old Town → New Town", msg)
 
     def test_compass_directions(self):
         self.assertEqual(fc._compass((0, 0), (1, 0)), "N")
@@ -513,7 +513,7 @@ class ComparisonTest(unittest.TestCase):
                                              "new": {"lat": -24.895617, "lon": 33.752995},
                                              "distance_km": 20.1993}})])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
-        self.assertIn(": position -25.037216, 33.627483 → -24.895617, 33.752995 (20.2 km NE)", msg)
+        self.assertIn("\\- Position: -25.037216, 33.627483 → -24.895617, 33.752995 (20.2 km NE)", msg)
 
     def test_updated_position_clause_metres_under_1km(self):
         old = {"countries": {}}
@@ -524,7 +524,7 @@ class ComparisonTest(unittest.TestCase):
                                              "new": {"lat": -3.322198, "lon": 29.318241},
                                              "distance_km": 0.2037}})])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
-        self.assertIn(": position -3.32401, 29.31851 → -3.322198, 29.318241 (204 m N)", msg)
+        self.assertIn("\\- Position: -3.32401, 29.31851 → -3.322198, 29.318241 (204 m N)", msg)
 
     def test_updated_alt_clause_and_order(self):
         old = {"countries": {}}
@@ -537,8 +537,10 @@ class ComparisonTest(unittest.TestCase):
                                              "distance_km": 0.111},
                                 "name": {"old": "A", "new": "Gabes"}})])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
-        self.assertIn(': name "A" → "Gabes", position 1, 1 → 1.001, 1 (111 m N), '
-                      "elevation 26 ft → 399 ft", msg)
+        self.assertIn('(`GAE`/`DTTG`)\n'
+                      '    \\- Name: "A" → "Gabes"\n'
+                      '    \\- Position: 1, 1 → 1.001, 1 (111 m N)\n'
+                      '    \\- Elevation: 26 ft → 399 ft', msg)
 
     def test_updated_alt_zero_renders_as_number(self):
         old = {"countries": {}}
@@ -547,7 +549,7 @@ class ComparisonTest(unittest.TestCase):
             changed=[self._chg("Rotterdam", "RTM", "EHRD",
                                {"alt": {"old": 0, "new": -15}})])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
-        self.assertIn(": elevation 0 ft → -15 ft", msg)
+        self.assertIn("\\- Elevation: 0 ft → -15 ft", msg)
 
     def test_updated_null_change_entry_tolerated(self):
         old = {"countries": {}}
@@ -556,7 +558,7 @@ class ComparisonTest(unittest.TestCase):
             changed=[self._chg("Rotterdam", "RTM", "EHRD", {"iata": None})])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
         self.assertIn("~ [Rotterdam]", msg)
-        self.assertIn(": IATA — → —", msg)
+        self.assertIn("\\- IATA: — → —", msg)
 
     def test_updated_empty_value_renders_dash(self):
         old = {"countries": {}}
@@ -565,7 +567,7 @@ class ComparisonTest(unittest.TestCase):
             changed=[self._chg("Rotterdam", "RTM", "EHRD",
                                {"icao": {"old": "", "new": "EHRD"}})])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
-        self.assertIn(": ICAO — → EHRD", msg)
+        self.assertIn("\\- ICAO: — → EHRD", msg)
 
     def test_updated_country_move_falls_back_to_full_codes(self):
         old = {"countries": {}}
@@ -574,8 +576,8 @@ class ComparisonTest(unittest.TestCase):
             changed=[self._chg("Moved Field", "BZV", "FCBB",
                                {"placeCode": {"old": "CG", "new": "CD"}}, "CD")])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
-        self.assertIn("): CG → CD", msg)
-        self.assertNotIn("state CG", msg)
+        self.assertIn("\\- Country: CG → CD", msg)
+        self.assertNotIn("State: CG", msg)
 
     def test_updated_section_between_added_and_removed(self):
         old = {"countries": {}}
