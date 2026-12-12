@@ -1,11 +1,76 @@
 {
   "summary": {
-    "total_countries_with_differences": 3,
+    "total_countries_with_differences": 16,
     "total_added_airports": 3,
-    "total_removed_airports": 0,
-    "total_changed_airports": 2
+    "total_removed_airports": 3,
+    "total_changed_airports": 18
   },
   "countries": {
+    "BI": {
+      "country_name": "Burundi",
+      "iso_code": "BI",
+      "fr24_count": 1,
+      "skycards_count": 1,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Bujumbura Melchior Ndadaye International Airport",
+          "iata": "BJM",
+          "icao": "HBBA",
+          "placeCode": "BI",
+          "changes": {
+            "name": {
+              "old": "Bujumbura International Airport",
+              "new": "Bujumbura Melchior Ndadaye International Airport"
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1
+    },
+    "BR": {
+      "country_name": "Brazil",
+      "iso_code": "BR",
+      "fr24_count": 294,
+      "skycards_count": 295,
+      "difference": -1,
+      "added_airports": [],
+      "removed_airports": [
+        {
+          "name": "Januaria Airport",
+          "iata": "JNA",
+          "icao": "SNJN",
+          "placeCode": "BR-MG"
+        }
+      ],
+      "changed_airports": [],
+      "added_count": 0,
+      "removed_count": 1,
+      "changed_count": 0,
+      "states": {
+        "MG": {
+          "state_name": "Minas Gerais",
+          "fr24_count": 27,
+          "skycards_count": 28,
+          "difference": -1,
+          "added_airports": [],
+          "removed_airports": [
+            {
+              "name": "Januaria Airport",
+              "iata": "JNA",
+              "icao": "SNJN",
+              "placeCode": "BR-MG"
+            }
+          ],
+          "added_count": 0,
+          "removed_count": 1
+        }
+      }
+    },
     "BW": {
       "country_name": "Botswana",
       "iso_code": "BW",
@@ -38,6 +103,44 @@
       "removed_count": 0,
       "changed_count": 0
     },
+    "ET": {
+      "country_name": "Ethiopia",
+      "iso_code": "ET",
+      "fr24_count": 26,
+      "skycards_count": 26,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Kabri Dar Airport",
+          "iata": "ABK",
+          "icao": "HAKD",
+          "placeCode": "ET",
+          "changes": {
+            "icao": {
+              "old": "HADK",
+              "new": "HAKD"
+            }
+          }
+        },
+        {
+          "name": "Shire Airport",
+          "iata": "SHC",
+          "icao": "HASR",
+          "placeCode": "ET",
+          "changes": {
+            "icao": {
+              "old": "HASC",
+              "new": "HASR"
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 2
+    },
     "ID": {
       "country_name": "Indonesia",
       "iso_code": "ID",
@@ -67,6 +170,333 @@
       "added_count": 0,
       "removed_count": 0,
       "changed_count": 1
+    },
+    "KE": {
+      "country_name": "Kenya",
+      "iso_code": "KE",
+      "fr24_count": 29,
+      "skycards_count": 29,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Maasai Mara Musiara Airport",
+          "iata": "MDR",
+          "icao": "HKSJ",
+          "placeCode": "KE",
+          "changes": {
+            "icao": {
+              "old": "HKMZ",
+              "new": "HKSJ"
+            }
+          }
+        },
+        {
+          "name": "Nanyuki Airport",
+          "iata": "NYK",
+          "icao": "HKNL",
+          "placeCode": "KE",
+          "changes": {
+            "icao": {
+              "old": "HKNY",
+              "new": "HKNL"
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 2
+    },
+    "NA": {
+      "country_name": "Namibia",
+      "iso_code": "NA",
+      "fr24_count": 14,
+      "skycards_count": 14,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Arandis Airport",
+          "iata": "ADI",
+          "icao": "FYAR",
+          "placeCode": "NA",
+          "changes": {
+            "icao": {
+              "old": "FAAR",
+              "new": "FYAR"
+            }
+          }
+        },
+        {
+          "name": "Namutoni Airport",
+          "iata": "NNI",
+          "icao": "FYNA",
+          "placeCode": "NA",
+          "changes": {
+            "icao": {
+              "old": "FANA",
+              "new": "FYNA"
+            }
+          }
+        },
+        {
+          "name": "Ondangwa Airport",
+          "iata": "OND",
+          "icao": "FYOA",
+          "placeCode": "NA",
+          "changes": {
+            "icao": {
+              "old": "FAOA",
+              "new": "FYOA"
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 3
+    },
+    "NG": {
+      "country_name": "Nigeria",
+      "iso_code": "NG",
+      "fr24_count": 26,
+      "skycards_count": 26,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Bauchi Airport",
+          "iata": "BCU",
+          "icao": "DNBC",
+          "placeCode": "NG",
+          "changes": {
+            "icao": {
+              "old": "DNBA",
+              "new": "DNBC"
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1
+    },
+    "SD": {
+      "country_name": "Sudan",
+      "iso_code": "SD",
+      "fr24_count": 8,
+      "skycards_count": 8,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Nyala Airport",
+          "iata": "UYL",
+          "icao": "HSNN",
+          "placeCode": "SD",
+          "changes": {
+            "icao": {
+              "old": "HSNL",
+              "new": "HSNN"
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1
+    },
+    "SO": {
+      "country_name": "Somalia",
+      "iso_code": "SO",
+      "fr24_count": 12,
+      "skycards_count": 12,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Garowe Airport",
+          "iata": "GGR",
+          "icao": "HCGR",
+          "placeCode": "SO",
+          "changes": {
+            "icao": {
+              "old": "HCMW",
+              "new": "HCGR"
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1
+    },
+    "SS": {
+      "country_name": "South Sudan",
+      "iso_code": "SS",
+      "fr24_count": 4,
+      "skycards_count": 4,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Malakal International Airport",
+          "iata": "MAK",
+          "icao": "HJMK",
+          "placeCode": "SS",
+          "changes": {
+            "icao": {
+              "old": "HSSM",
+              "new": "HJMK"
+            }
+          }
+        },
+        {
+          "name": "Rumbek Airport",
+          "iata": "RBX",
+          "icao": "HJRB",
+          "placeCode": "SS",
+          "changes": {
+            "icao": {
+              "old": "HSMK",
+              "new": "HJRB"
+            }
+          }
+        },
+        {
+          "name": "Wau Airport",
+          "iata": "WUU",
+          "icao": "HJWW",
+          "placeCode": "SS",
+          "changes": {
+            "icao": {
+              "old": "HSWW",
+              "new": "HJWW"
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 3
+    },
+    "SZ": {
+      "country_name": "Swaziland",
+      "iso_code": "SZ",
+      "fr24_count": 1,
+      "skycards_count": 2,
+      "difference": -1,
+      "added_airports": [],
+      "removed_airports": [
+        {
+          "name": "Manzini Matsapha Airport",
+          "iata": "MTS",
+          "icao": "FDMS",
+          "placeCode": "SZ"
+        }
+      ],
+      "changed_airports": [],
+      "added_count": 0,
+      "removed_count": 1,
+      "changed_count": 0
+    },
+    "TN": {
+      "country_name": "Tunisia",
+      "iso_code": "TN",
+      "fr24_count": 10,
+      "skycards_count": 10,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Gafsa Ksar International Airport",
+          "iata": "GAF",
+          "icao": "DTTF",
+          "placeCode": "TN",
+          "changes": {
+            "name": {
+              "old": "Gafsa Ksar International",
+              "new": "Gafsa Ksar International Airport"
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1
+    },
+    "TZ": {
+      "country_name": "Tanzania",
+      "iso_code": "TZ",
+      "fr24_count": 24,
+      "skycards_count": 24,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Geita Airport",
+          "iata": "GIT",
+          "icao": "HTRU",
+          "placeCode": "TZ",
+          "changes": {
+            "icao": {
+              "old": "HTGE",
+              "new": "HTRU"
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1
+    },
+    "US": {
+      "country_name": "United States",
+      "iso_code": "US",
+      "fr24_count": 1778,
+      "skycards_count": 1779,
+      "difference": -1,
+      "added_airports": [],
+      "removed_airports": [
+        {
+          "name": "Annette Island Airport",
+          "iata": "ANN",
+          "icao": "PANT",
+          "placeCode": "US-AK"
+        }
+      ],
+      "changed_airports": [],
+      "added_count": 0,
+      "removed_count": 1,
+      "changed_count": 0,
+      "states": {
+        "AK": {
+          "state_name": "Alaska",
+          "fr24_count": 194,
+          "skycards_count": 195,
+          "difference": -1,
+          "added_airports": [],
+          "removed_airports": [
+            {
+              "name": "Annette Island Airport",
+              "iata": "ANN",
+              "icao": "PANT",
+              "placeCode": "US-AK"
+            }
+          ],
+          "added_count": 0,
+          "removed_count": 1
+        }
+      }
     },
     "UZ": {
       "country_name": "Uzbekistan",
