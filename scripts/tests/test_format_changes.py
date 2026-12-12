@@ -159,7 +159,7 @@ class AirportsTest(unittest.TestCase):
         new = self._ap(lat=-24.895617, lon=33.752995, alt=399)
         msg, _ = fc.format_airports([old], [new], "L")
         self.assertIn("### Updated (1)", msg)
-        self.assertIn("\\- Position moved 20.2 km Northeast ↗: -25.037216, 33.627483 "
+        self.assertIn("\\- Position moved 20.2 km Northeast ↗️: -25.037216, 33.627483 "
                       + fc.ARROW + " -24.895617, 33.752995", msg)
         self.assertIn("\\- Elevation: 26 ft " + fc.ARROW + " 399 ft", msg)
 
@@ -513,7 +513,7 @@ class ComparisonTest(unittest.TestCase):
                                              "new": {"lat": -24.895617, "lon": 33.752995},
                                              "distance_km": 20.1993}})])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
-        self.assertIn("\\- Position moved 20.2 km Northeast ↗: -25.037216, 33.627483 → -24.895617, 33.752995", msg)
+        self.assertIn("\\- Position moved 20.2 km Northeast ↗️: -25.037216, 33.627483 → -24.895617, 33.752995", msg)
 
     def test_updated_position_clause_metres_under_1km(self):
         old = {"countries": {}}
@@ -524,7 +524,7 @@ class ComparisonTest(unittest.TestCase):
                                              "new": {"lat": -3.322198, "lon": 29.318241},
                                              "distance_km": 0.2037}})])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
-        self.assertIn("\\- Position moved 204 m North ↑: -3.32401, 29.31851 → -3.322198, 29.318241", msg)
+        self.assertIn("\\- Position moved 204 m North ⬆️: -3.32401, 29.31851 → -3.322198, 29.318241", msg)
 
     def test_updated_alt_clause_and_order(self):
         old = {"countries": {}}
@@ -539,7 +539,7 @@ class ComparisonTest(unittest.TestCase):
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
         self.assertIn('(`GAE`/`DTTG`)\n'
                       '    \\- Name: "A" → "Gabes"\n'
-                      '    \\- Position moved 111 m North ↑: 1, 1 → 1.001, 1\n'
+                      '    \\- Position moved 111 m North ⬆️: 1, 1 → 1.001, 1\n'
                       '    \\- Elevation: 26 ft → 399 ft', msg)
 
     def test_updated_alt_zero_renders_as_number(self):
