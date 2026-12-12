@@ -1,11 +1,44 @@
 {
   "summary": {
-    "total_countries_with_differences": 16,
+    "total_countries_with_differences": 21,
     "total_added_airports": 3,
     "total_removed_airports": 3,
-    "total_changed_airports": 18
+    "total_changed_airports": 29
   },
   "countries": {
+    "BD": {
+      "country_name": "Bangladesh",
+      "iso_code": "BD",
+      "fr24_count": 8,
+      "skycards_count": 8,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Jessore Airport",
+          "iata": "JSR",
+          "icao": "VGJR",
+          "placeCode": "BD",
+          "changes": {
+            "position": {
+              "old": {
+                "lat": 23.1838,
+                "lon": 89.160828
+              },
+              "new": {
+                "lat": 23.188419,
+                "lon": 89.158844
+              },
+              "distance_km": 0.552
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1
+    },
     "BI": {
       "country_name": "Burundi",
       "iso_code": "BI",
@@ -24,6 +57,21 @@
             "name": {
               "old": "Bujumbura International Airport",
               "new": "Bujumbura Melchior Ndadaye International Airport"
+            },
+            "alt": {
+              "old": 2582,
+              "new": 2562
+            },
+            "position": {
+              "old": {
+                "lat": -3.32401,
+                "lon": 29.31851
+              },
+              "new": {
+                "lat": -3.322198,
+                "lon": 29.318241
+              },
+              "distance_km": 0.204
             }
           }
         }
@@ -71,6 +119,43 @@
         }
       }
     },
+    "BT": {
+      "country_name": "Bhutan",
+      "iso_code": "BT",
+      "fr24_count": 4,
+      "skycards_count": 4,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Trashigang Yongphulla Airport",
+          "iata": "YON",
+          "icao": "VQTY",
+          "placeCode": "BT",
+          "changes": {
+            "alt": {
+              "old": 9000,
+              "new": 8382
+            },
+            "position": {
+              "old": {
+                "lat": 27.25639,
+                "lon": 91.514442
+              },
+              "new": {
+                "lat": 27.256069,
+                "lon": 91.51535
+              },
+              "distance_km": 0.097
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1
+    },
     "BW": {
       "country_name": "Botswana",
       "iso_code": "BW",
@@ -103,6 +188,80 @@
       "removed_count": 0,
       "changed_count": 0
     },
+    "CN": {
+      "country_name": "China",
+      "iso_code": "CN",
+      "fr24_count": 268,
+      "skycards_count": 268,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Huangshan Tunxi International Airport",
+          "iata": "TXN",
+          "icao": "ZSTX",
+          "placeCode": "CN-AH",
+          "changes": {
+            "alt": {
+              "old": 131,
+              "new": 436
+            },
+            "position": {
+              "old": {
+                "lat": 29.73333,
+                "lon": 118.255798
+              },
+              "new": {
+                "lat": 29.733023,
+                "lon": 118.25708
+              },
+              "distance_km": 0.128
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1
+    },
+    "EG": {
+      "country_name": "Egypt",
+      "iso_code": "EG",
+      "fr24_count": 19,
+      "skycards_count": 19,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Sohag International Airport",
+          "iata": "HMB",
+          "icao": "HESG",
+          "placeCode": "EG",
+          "changes": {
+            "alt": {
+              "old": 859,
+              "new": 306
+            },
+            "position": {
+              "old": {
+                "lat": 26.339918,
+                "lon": 31.73933
+              },
+              "new": {
+                "lat": 26.342131,
+                "lon": 31.743275
+              },
+              "distance_km": 0.464
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1
+    },
     "ET": {
       "country_name": "Ethiopia",
       "iso_code": "ET",
@@ -121,6 +280,17 @@
             "icao": {
               "old": "HADK",
               "new": "HAKD"
+            },
+            "position": {
+              "old": {
+                "lat": 6.732977,
+                "lon": 44.244221
+              },
+              "new": {
+                "lat": 6.732994,
+                "lon": 44.244148
+              },
+              "distance_km": 0.008
             }
           }
         },
@@ -133,6 +303,21 @@
             "icao": {
               "old": "HASC",
               "new": "HASR"
+            },
+            "alt": {
+              "old": 6211,
+              "new": 6210
+            },
+            "position": {
+              "old": {
+                "lat": 14.077165,
+                "lon": 38.272659
+              },
+              "new": {
+                "lat": 14.077367,
+                "lon": 38.272476
+              },
+              "distance_km": 0.03
             }
           }
         }
@@ -201,6 +386,81 @@
             "icao": {
               "old": "HKNY",
               "new": "HKNL"
+            },
+            "alt": {
+              "old": 6250,
+              "new": 6245
+            },
+            "position": {
+              "old": {
+                "lat": -0.067,
+                "lon": 37.033001
+              },
+              "new": {
+                "lat": -0.059394,
+                "lon": 37.042961
+              },
+              "distance_km": 1.394
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 2
+    },
+    "MZ": {
+      "country_name": "Mozambique",
+      "iso_code": "MZ",
+      "fr24_count": 12,
+      "skycards_count": 12,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Xai-Xai Airport",
+          "iata": "VJB",
+          "icao": "FQXA",
+          "placeCode": "MZ",
+          "changes": {
+            "alt": {
+              "old": 10,
+              "new": 286
+            },
+            "position": {
+              "old": {
+                "lat": -25.037216,
+                "lon": 33.627483
+              },
+              "new": {
+                "lat": -24.895617,
+                "lon": 33.752995
+              },
+              "distance_km": 20.199
+            }
+          }
+        },
+        {
+          "name": "Chimoio Airport",
+          "iata": "VPY",
+          "icao": "FQCH",
+          "placeCode": "MZ",
+          "changes": {
+            "alt": {
+              "old": 2287,
+              "new": 2286
+            },
+            "position": {
+              "old": {
+                "lat": -19.133333,
+                "lon": 33.483334
+              },
+              "new": {
+                "lat": -19.150023,
+                "lon": 33.428967
+              },
+              "distance_km": 6.005
             }
           }
         }
@@ -227,6 +487,17 @@
             "icao": {
               "old": "FAAR",
               "new": "FYAR"
+            },
+            "position": {
+              "old": {
+                "lat": -22.461109,
+                "lon": 14.983176
+              },
+              "new": {
+                "lat": -22.461073,
+                "lon": 14.983159
+              },
+              "distance_km": 0.004
             }
           }
         },
@@ -239,6 +510,17 @@
             "icao": {
               "old": "FANA",
               "new": "FYNA"
+            },
+            "position": {
+              "old": {
+                "lat": -18.807987,
+                "lon": 16.9284
+              },
+              "new": {
+                "lat": -18.808044,
+                "lon": 16.928383
+              },
+              "distance_km": 0.007
             }
           }
         },
@@ -251,6 +533,21 @@
             "icao": {
               "old": "FAOA",
               "new": "FYOA"
+            },
+            "alt": {
+              "old": 3599,
+              "new": 3608
+            },
+            "position": {
+              "old": {
+                "lat": -17.878201,
+                "lon": 15.9526
+              },
+              "new": {
+                "lat": -17.88135,
+                "lon": 15.945607
+              },
+              "distance_km": 0.819
             }
           }
         }
@@ -277,6 +574,17 @@
             "icao": {
               "old": "DNBA",
               "new": "DNBC"
+            },
+            "position": {
+              "old": {
+                "lat": 10.486814,
+                "lon": 9.743292
+              },
+              "new": {
+                "lat": 10.486893,
+                "lon": 9.743238
+              },
+              "distance_km": 0.011
             }
           }
         }
@@ -303,6 +611,21 @@
             "icao": {
               "old": "HSNL",
               "new": "HSNN"
+            },
+            "alt": {
+              "old": 2106,
+              "new": 2102
+            },
+            "position": {
+              "old": {
+                "lat": 12.05347,
+                "lon": 24.956169
+              },
+              "new": {
+                "lat": 12.053179,
+                "lon": 24.955837
+              },
+              "distance_km": 0.048
             }
           }
         }
@@ -329,6 +652,21 @@
             "icao": {
               "old": "HCMW",
               "new": "HCGR"
+            },
+            "alt": {
+              "old": 1500,
+              "new": 1457
+            },
+            "position": {
+              "old": {
+                "lat": 8.460833,
+                "lon": 48.572224
+              },
+              "new": {
+                "lat": 8.458554,
+                "lon": 48.568249
+              },
+              "distance_km": 0.505
             }
           }
         }
@@ -355,6 +693,21 @@
             "icao": {
               "old": "HSSM",
               "new": "HJMK"
+            },
+            "alt": {
+              "old": 1291,
+              "new": 1316
+            },
+            "position": {
+              "old": {
+                "lat": 9.558969,
+                "lon": 31.652241
+              },
+              "new": {
+                "lat": 9.558075,
+                "lon": 31.651384
+              },
+              "distance_km": 0.137
             }
           }
         },
@@ -367,6 +720,21 @@
             "icao": {
               "old": "HSMK",
               "new": "HJRB"
+            },
+            "alt": {
+              "old": 1389,
+              "new": 1387
+            },
+            "position": {
+              "old": {
+                "lat": 6.831093,
+                "lon": 29.669044
+              },
+              "new": {
+                "lat": 6.828722,
+                "lon": 29.668665
+              },
+              "distance_km": 0.267
             }
           }
         },
@@ -379,6 +747,17 @@
             "icao": {
               "old": "HSWW",
               "new": "HJWW"
+            },
+            "position": {
+              "old": {
+                "lat": 7.725737,
+                "lon": 27.974674
+              },
+              "new": {
+                "lat": 7.725702,
+                "lon": 27.978331
+              },
+              "distance_km": 0.403
             }
           }
         }
@@ -417,6 +796,29 @@
       "removed_airports": [],
       "changed_airports": [
         {
+          "name": "Gabes Matmata International Airport",
+          "iata": "GAE",
+          "icao": "DTTG",
+          "placeCode": "TN",
+          "changes": {
+            "alt": {
+              "old": 26,
+              "new": 399
+            },
+            "position": {
+              "old": {
+                "lat": 33.734165,
+                "lon": 9.921366
+              },
+              "new": {
+                "lat": 33.732426,
+                "lon": 9.916218
+              },
+              "distance_km": 0.514
+            }
+          }
+        },
+        {
           "name": "Gafsa Ksar International Airport",
           "iata": "GAF",
           "icao": "DTTF",
@@ -425,13 +827,47 @@
             "name": {
               "old": "Gafsa Ksar International",
               "new": "Gafsa Ksar International Airport"
+            },
+            "position": {
+              "old": {
+                "lat": 34.422977,
+                "lon": 8.823748
+              },
+              "new": {
+                "lat": 34.423042,
+                "lon": 8.823773
+              },
+              "distance_km": 0.008
+            }
+          }
+        },
+        {
+          "name": "Enfidha Hammamet International Airport",
+          "iata": "NBE",
+          "icao": "DTNH",
+          "placeCode": "TN",
+          "changes": {
+            "alt": {
+              "old": 130,
+              "new": 10
+            },
+            "position": {
+              "old": {
+                "lat": 36.091946,
+                "lon": 10.413889
+              },
+              "new": {
+                "lat": 36.075703,
+                "lon": 10.438785
+              },
+              "distance_km": 2.875
             }
           }
         }
       ],
       "added_count": 0,
       "removed_count": 0,
-      "changed_count": 1
+      "changed_count": 3
     },
     "TZ": {
       "country_name": "Tanzania",
@@ -451,13 +887,70 @@
             "icao": {
               "old": "HTGE",
               "new": "HTRU"
+            },
+            "position": {
+              "old": {
+                "lat": -2.81946,
+                "lon": 32.173588
+              },
+              "new": {
+                "lat": -2.819453,
+                "lon": 32.173534
+              },
+              "distance_km": 0.006
+            }
+          }
+        },
+        {
+          "name": "Kilwa Masoko Airport",
+          "iata": "KIY",
+          "icao": "HTKI",
+          "placeCode": "TZ",
+          "changes": {
+            "alt": {
+              "old": 50,
+              "new": 61
+            },
+            "position": {
+              "old": {
+                "lat": -8.933,
+                "lon": 39.516998
+              },
+              "new": {
+                "lat": -8.911293,
+                "lon": 39.508659
+              },
+              "distance_km": 2.582
+            }
+          }
+        },
+        {
+          "name": "Songwe Airport",
+          "iata": "MBI",
+          "icao": "HTGW",
+          "placeCode": "TZ",
+          "changes": {
+            "alt": {
+              "old": 5623,
+              "new": 4420
+            },
+            "position": {
+              "old": {
+                "lat": -8.922018,
+                "lon": 33.274021
+              },
+              "new": {
+                "lat": -8.919949,
+                "lon": 33.274029
+              },
+              "distance_km": 0.23
             }
           }
         }
       ],
       "added_count": 0,
       "removed_count": 0,
-      "changed_count": 1
+      "changed_count": 3
     },
     "US": {
       "country_name": "United States",
@@ -474,10 +967,35 @@
           "placeCode": "US-AK"
         }
       ],
-      "changed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Vacaville Nut Tree Airport",
+          "iata": "VCB",
+          "icao": "KVCB",
+          "placeCode": "US-CA",
+          "lid": "VCB",
+          "changes": {
+            "alt": {
+              "old": 117,
+              "new": 112
+            },
+            "position": {
+              "old": {
+                "lat": 38.369999,
+                "lon": -121.959999
+              },
+              "new": {
+                "lat": 38.377747,
+                "lon": -121.961632
+              },
+              "distance_km": 0.873
+            }
+          }
+        }
+      ],
       "added_count": 0,
       "removed_count": 1,
-      "changed_count": 0,
+      "changed_count": 1,
       "states": {
         "AK": {
           "state_name": "Alaska",
