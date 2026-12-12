@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import sys
 
 import country_data as cd
@@ -216,12 +217,77 @@ def _airport_line(r, marker):
     return f"{marker} {label} ({codes})" if codes else f"{marker} {label}"
 
 
+def _coords(r):
+    """(lat, lon) rounded to 6 decimals (~0.1 m), or None when missing, so
+    float formatting noise never reads as a pin move."""
+    lat, lon = r.get("lat"), r.get("lon")
+    if not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)):
+        return None
+    return (round(lat, 6), round(lon, 6))
+
+
+def _fmt_coords(c):
+    if not c:
+        return "N/A"
+    # Fixed 6 decimals, then trim trailing zeros: -25.03722, not -25.0372.
+    fmt = lambda v: f"{v:.6f}".rstrip("0").rstrip(".")
+    return f"{fmt(c[0])}, {fmt(c[1])}"
+
+
+def _haversine_km(a, b):
+    """Great-circle distance in km between two (lat, lon) tuples."""
+    lat1, lon1, lat2, lon2 = map(math.radians, (*a, *b))
+    h = (math.sin((lat2 - lat1) / 2) ** 2
+         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)
+    return 2 * 6371.0088 * math.asin(math.sqrt(h))
+
+
+_COMPASS = ("N", "NE", "E", "SE", "S", "SW", "W", "NW")
+
+
+def _compass(a, b):
+    """8-point compass direction of travel from (lat, lon) a to b."""
+    lat1, lon1, lat2, lon2 = map(math.radians, (*a, *b))
+    dlon = lon2 - lon1
+    x = math.sin(dlon) * math.cos(lat2)
+    y = (math.cos(lat1) * math.sin(lat2)
+         - math.sin(lat1) * math.cos(lat2) * math.cos(dlon))
+    bearing = (math.degrees(math.atan2(x, y)) + 360) % 360
+    return _COMPASS[int((bearing + 22.5) // 45) % 8]
+
+
+def _fmt_move(old, new, km=None):
+    """"(20.2 km SW)" for a pin move; km defaults to the computed distance."""
+    if not (old and new):
+        return ""
+    if km is None:
+        km = _haversine_km(old, new)
+    dist = f"{km * 1000:.0f} m" if km < 1 else f"{km:.1f} km"
+    return f" ({dist} {_compass(old, new)})"
+
+
+def _fmt_alt(v):
+    return f"{v} ft" if isinstance(v, (int, float)) and not isinstance(v, bool) else "N/A"
+
+
 AIRPORT_CHANGE_FIELDS = [
     ("Name", lambda r: r.get("name") or ""),
     ("City", lambda r: r.get("city") or ""),
     ("Country", lambda r: cd.country_name(cd.parse_place_code(r.get("placeCode"))[0])),
     ("Region", lambda r: cd.parse_place_code(r.get("placeCode"))[1] or ""),
+    ("Position", _coords),
+    ("Elevation", lambda r: r.get("alt")),
 ]
+
+
+def _airport_change_line(label, old, new):
+    """One `\- Label: old → new` sub-bullet for an updated airport."""
+    if label == "Position":
+        return (f"  \\- Position: {_fmt_coords(old)} {ARROW} "
+                f"{_fmt_coords(new)}{_fmt_move(old, new)}")
+    if label == "Elevation":
+        return f"  \\- Elevation: {_fmt_alt(old)} {ARROW} {_fmt_alt(new)}"
+    return f"  \\- {label}: {na(old)} {ARROW} {na(new)}"
 
 
 AIRPORT_MAJOR_SIZE = 4000  # size >= this => "major" (unlockable) airport
@@ -353,7 +419,7 @@ def format_airports(old_rows, new_rows, link):
         out = [_airport_line(n, "~")]
         for label, fn in AIRPORT_CHANGE_FIELDS:
             if fn(o) != fn(n):
-                out.append(f"  \\- {label}: {na(fn(o))} {ARROW} {na(fn(n))}")
+                out.append(_airport_change_line(label, fn(o), fn(n)))
         return out
 
     updated_md = render_geo(updated, lambda t: t[1].get("placeCode"),
@@ -405,7 +471,8 @@ def _comparison_line(r, marker):
     return f"{marker} {label} ({codes})" if codes else f"{marker} {label}"
 
 
-_CHANGE_CLAUSE_ORDER = ("iata", "icao", "lid", "name", "placeCode")
+_CHANGE_CLAUSE_ORDER = ("iata", "icao", "lid", "name", "placeCode",
+                        "position", "alt")
 
 
 def _change_val(value):
@@ -420,10 +487,23 @@ def _change_clause(field, old, new):
             return (f"state {old.split('-', 1)[1]} {ARROW} "
                     f"{new.split('-', 1)[1]}")
         return f"{_change_val(old)} {ARROW} {_change_val(new)}"
+    if field == "alt":
+        return f"elevation {_fmt_alt(old)} {ARROW} {_fmt_alt(new)}"
     if field == "name":
         quoted = lambda v: f'"{v}"' if v else _change_val(v)
         return f"name {quoted(old)} {ARROW} {quoted(new)}"
     return f"{field.upper()} {_change_val(old)} {ARROW} {_change_val(new)}"
+
+
+def _position_clause(entry):
+    """"position OLD → NEW (20.2 km SW)" for a changed airport's position
+    entry; NEW is where the pin has to go."""
+    old = _coords(entry.get("old") or {})
+    new = _coords(entry.get("new") or {})
+    km = entry.get("distance_km")
+    km = km if isinstance(km, (int, float)) else None
+    return (f"position {_fmt_coords(old)} {ARROW} {_fmt_coords(new)}"
+            f"{_fmt_move(old, new, km)}")
 
 
 def _changed_line(r):
@@ -433,8 +513,9 @@ def _changed_line(r):
     fields = [f for f in _CHANGE_CLAUSE_ORDER if f in changes]
     # Future tracked fields still get a (generic) clause, after the known four.
     fields += sorted(f for f in changes if f not in _CHANGE_CLAUSE_ORDER)
-    clauses = [_change_clause(f, (changes[f] or {}).get("old"),
-                              (changes[f] or {}).get("new"))
+    clauses = [_position_clause(changes[f] or {}) if f == "position"
+               else _change_clause(f, (changes[f] or {}).get("old"),
+                                   (changes[f] or {}).get("new"))
                for f in fields]
     line = _comparison_line(r, "~")
     return f"{line}: {', '.join(clauses)}" if clauses else line

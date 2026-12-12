@@ -19,8 +19,13 @@ Automatically compares airport counts between Flightradar24 and our `airports.js
   never be mistaken for a mass removal. A failed write of the output file
   also exits 1.
 - Matches airports by id (Skycards ids are FR24 mobile ids). Matched
-  airports are compared on name (whitespace-collapsed), IATA, and ICAO, and
-  any differences land in a `changes` map on a `changed_airports` entry.
+  airports are compared on name (whitespace-collapsed), IATA, ICAO, altitude
+  (`alt`, numeric — FR24 sends some as strings) and pin position, and any
+  differences land in a `changes` map on a `changed_airports` entry. A moved
+  pin is recorded as `changes.position` with the old and new `{lat, lon}`
+  (rounded to 6 decimals, ~0.1 m, so float noise never counts) and a
+  `distance_km`; Discord renders it as
+  `position OLD → NEW (20.2 km NE)`.
   Rows FR24 has that we don't become `added_airports`; rows we have that
   FR24 doesn't become `removed_airports`. Our rows with neither an IATA nor
   an ICAO code are excluded from matching and counts — they're remnants of
@@ -61,7 +66,7 @@ Automatically compares airport counts between Flightradar24 and our `airports.js
 2. **Validation**: The payload must parse as JSON and contain at least 5,000 rows with distinct integer ids; anything less (a Cloudflare challenge, a truncated response, a schema change) aborts the run before any comparison happens, so a bad fetch can never produce false mass-removals
 3. **Country Mapping**: Converts FR24's country names to ISO codes (e.g., "United States" → "US") for airports FR24 has that we don't
 4. **Id Matching**: Matches airports on both sides by id — Skycards ids are FR24 mobile ids, so this is a direct join rather than a name/IATA/ICAO lookup
-5. **Field Comparison**: Matched airports are compared on name (whitespace-collapsed), IATA, and ICAO; any difference produces a `changed_airports` entry with a `changes` map of the old and new value for each field
+5. **Field Comparison**: Matched airports are compared on name (whitespace-collapsed), IATA, ICAO, altitude, and lat/lon position; any difference produces a `changed_airports` entry with a `changes` map of the old and new value for each field
 6. **Grouping**: Matched and removed airports are grouped by our own `placeCode` (immune to FR24 country mislabels); airports FR24 has that we don't are grouped by the ISO code their FR24 country name maps to, or land in a top-level `unmapped` list if it doesn't map
 7. **State Attribution**: For the countries our data subdivides (US, CA, AU, CN), added airports get a state placeCode from their FR24 coordinates via a point-in-polygon lookup against Natural Earth admin-1 boundaries
 8. **Result Storage**: Saves per-country differences — plus a per-state breakdown for subdivisioned countries and any unmapped rows — to `airport_differences.json`
