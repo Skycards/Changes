@@ -243,6 +243,9 @@ def _haversine_km(a, b):
 
 
 _COMPASS = ("N", "NE", "E", "SE", "S", "SW", "W", "NW")
+_COMPASS_WORDS = {"N": "North ↑", "NE": "Northeast ↗", "E": "East →",
+                  "SE": "Southeast ↘", "S": "South ↓", "SW": "Southwest ↙",
+                  "W": "West ←", "NW": "Northwest ↖"}
 
 
 def _compass(a, b):
@@ -256,14 +259,16 @@ def _compass(a, b):
     return _COMPASS[int((bearing + 22.5) // 45) % 8]
 
 
-def _fmt_move(old, new, km=None):
-    """"(20.2 km SW)" for a pin move; km defaults to the computed distance."""
+def _position_line(old, new, km=None):
+    """"Position moved 20.2 km Southwest ↙: OLD → NEW"; km defaults to the
+    computed distance. Without both coordinates: "Position: OLD → NEW"."""
+    coords = f"{_fmt_coords(old)} {ARROW} {_fmt_coords(new)}"
     if not (old and new):
-        return ""
+        return f"Position: {coords}"
     if km is None:
         km = _haversine_km(old, new)
     dist = f"{km * 1000:.0f} m" if km < 1 else f"{km:.1f} km"
-    return f" ({dist} {_compass(old, new)})"
+    return f"Position moved {dist} {_COMPASS_WORDS[_compass(old, new)]}: {coords}"
 
 
 def _fmt_alt(v):
@@ -283,8 +288,7 @@ AIRPORT_CHANGE_FIELDS = [
 def _airport_change_line(label, old, new):
     """One `\- Label: old → new` sub-bullet for an updated airport."""
     if label == "Position":
-        return (f"  \\- Position: {_fmt_coords(old)} {ARROW} "
-                f"{_fmt_coords(new)}{_fmt_move(old, new)}")
+        return f"  \\- {_position_line(old, new)}"
     if label == "Elevation":
         return f"  \\- Elevation: {_fmt_alt(old)} {ARROW} {_fmt_alt(new)}"
     return f"  \\- {label}: {na(old)} {ARROW} {na(new)}"
@@ -503,8 +507,7 @@ def _position_clause(entry):
     new = _coords(entry.get("new") or {})
     km = entry.get("distance_km")
     km = km if isinstance(km, (int, float)) else None
-    return (f"Position: {_fmt_coords(old)} {ARROW} {_fmt_coords(new)}"
-            f"{_fmt_move(old, new, km)}")
+    return _position_line(old, new, km)
 
 
 def _changed_line(r):
