@@ -4,6 +4,7 @@ import argparse
 import difflib
 import json
 import math
+import re
 import sys
 
 import country_data as cd
@@ -327,24 +328,86 @@ AIRPORT_CHANGE_FIELDS = [
 _MD_SPECIAL = str.maketrans({c: "\\" + c for c in "\\*_~`|"})
 
 
-def _name_diff(old, new):
-    """(old_md, new_md): word-level diff of two names, with removed words
-    *italic* in the old name and added words **bold** in the new one.
-    Neighbouring changed words share one span."""
-    a, b = (old or "").split(), (new or "").split()
-    esc = lambda words: " ".join(w.translate(_MD_SPECIAL) for w in words)
-    old_parts, new_parts = [], []
+# Unchanged runs shorter than this (and without a space) between two changed
+# blocks are folded into one block, so a stray shared letter can't split it.
+_MIN_NAME_ANCHOR = 3
+
+
+def _change_mask(text, changed):
+    """Grow a per-character changed mask into readable blocks: a word with
+    at least half its characters changed is marked whole (so "Songwe" vs
+    "Mbeya" isn't split by their shared "e", while "Pangara**y**an" keeps
+    its single letter), short in-word anchors between changes are folded
+    in, and a space between two changed characters joins their blocks."""
+    mask = list(changed)
+    for m in re.finditer(r"\S+", text):
+        span = range(m.start(), m.end())
+        if sum(mask[i] for i in span) * 2 >= len(span):
+            for i in span:
+                mask[i] = True
+    for m in re.finditer(r"\S+", text):
+        i = m.start()
+        while i < m.end():
+            if mask[i]:
+                i += 1
+                continue
+            j = i
+            while j < m.end() and not mask[j]:
+                j += 1
+            if (i > m.start() and j < m.end() and mask[i - 1] and mask[j]
+                    and j - i < _MIN_NAME_ANCHOR):
+                for k in range(i, j):
+                    mask[k] = True
+            i = j
+    for i, ch in enumerate(text):
+        if ch == " " and 0 < i < len(text) - 1 and mask[i - 1] and mask[i + 1]:
+            mask[i] = True
+    return mask
+
+
+def _diff_segments(a, b):
+    """Character diff of a vs b as two [(text, changed)] lists, with changed
+    characters grouped into contiguous blocks."""
+    ca, cb = [False] * len(a), [False] * len(b)
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(
             None, a, b, autojunk=False).get_opcodes():
-        if op == "equal":
-            old_parts.append(esc(a[i1:i2]))
-            new_parts.append(esc(b[j1:j2]))
+        if op != "equal":
+            ca[i1:i2] = [True] * (i2 - i1)
+            cb[j1:j2] = [True] * (j2 - j1)
+    out = []
+    for text, changed in ((a, ca), (b, cb)):
+        segs = []
+        for ch, flag in zip(text, _change_mask(text, changed)):
+            if segs and segs[-1][1] == flag:
+                segs[-1][0] += ch
+            else:
+                segs.append([ch, flag])
+        out.append(segs)
+    return out
+
+
+def _mark(segments, marker):
+    """Render [(text, changed)] with changed blocks wrapped in marker; edge
+    whitespace stays outside the markers so Discord renders them."""
+    parts = []
+    for text, changed in segments:
+        core = text.strip()
+        if not changed or not core:
+            parts.append(text.translate(_MD_SPECIAL))
             continue
-        if i2 > i1:
-            old_parts.append(f"*{esc(a[i1:i2])}*")
-        if j2 > j1:
-            new_parts.append(f"**{esc(b[j1:j2])}**")
-    return " ".join(old_parts), " ".join(new_parts)
+        lead = text[:len(text) - len(text.lstrip())]
+        trail = text[len(text.rstrip()):]
+        parts.append(f"{lead}{marker}{core.translate(_MD_SPECIAL)}{marker}{trail}")
+    return "".join(parts)
+
+
+def _name_diff(old, new):
+    """(old_md, new_md): character diff of two names, with removed blocks
+    *italic* in the old name and added blocks **bold** in the new one."""
+    a = " ".join((old or "").split())
+    b = " ".join((new or "").split())
+    old_segs, new_segs = _diff_segments(a, b)
+    return _mark(old_segs, "*"), _mark(new_segs, "**")
 
 
 def _name_line(old, new):

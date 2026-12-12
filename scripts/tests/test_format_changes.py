@@ -518,25 +518,45 @@ class ComparisonTest(unittest.TestCase):
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
         self.assertIn("\\- IATA: QRT → RTM\n    \\- CITY: Old Town → New Town", msg)
 
-    def test_name_diff_bolds_added_and_italicises_removed_words(self):
+    def test_name_diff_marks_changed_character_blocks(self):
+        cases = [
+            (("Bujumbura International Airport",
+              "Bujumbura Melchior Ndadaye International Airport"),
+             ("Bujumbura International Airport",
+              "Bujumbura **Melchior Ndadaye** International Airport")),
+            (("Pasir Pangaraan Airport", "Pasir Pangarayan Airport"),
+             ("Pasir Pangaraan Airport", "Pasir Pangara**y**an Airport")),
+            (("Gafsa Ksar International", "Gafsa Ksar International Airport"),
+             ("Gafsa Ksar International", "Gafsa Ksar International **Airport**")),
+            (("Accra Kotoka Intl Airport", "Accra Kotoka International Airport"),
+             ("Accra Kotoka Intl Airport", "Accra Kotoka **International** Airport")),
+            (("Old Field Airport", "Airport"),
+             ("*Old Field* Airport", "Airport")),
+            (("Old Field Airport", "New Town Airport"),
+             ("*Old Field* Airport", "**New Town** Airport")),
+        ]
+        for (old, new), expected in cases:
+            self.assertEqual(fc._name_diff(old, new), expected, old)
+
+    def test_name_diff_folds_stray_shared_letters_into_one_block(self):
+        # "Mbeya" -> "Songwe" shares an "e"; without folding the old name would
+        # read "*Mb*e*ya*".
+        old_md, new_md = fc._name_diff("Mbeya Airport", "Songwe Airport")
+        self.assertEqual(old_md, "*Mbeya* Airport")
+        self.assertEqual(new_md, "**Songwe** Airport")
+
+    def test_name_diff_half_changed_word_marked_whole(self):
         self.assertEqual(
-            fc._name_diff("Bujumbura International Airport",
-                          "Bujumbura Melchior Ndadaye International Airport"),
-            ("Bujumbura International Airport",
-             "Bujumbura **Melchior Ndadaye** International Airport"))
-        self.assertEqual(
-            fc._name_diff("Pasir Pangaraan Airport", "Pasir Pangarayan Airport"),
-            ("Pasir *Pangaraan* Airport", "Pasir **Pangarayan** Airport"))
-        self.assertEqual(
-            fc._name_diff("Gafsa Ksar International", "Gafsa Ksar International Airport"),
-            ("Gafsa Ksar International", "Gafsa Ksar International **Airport**"))
-        self.assertEqual(
-            fc._name_diff("Old Field Airport", "Airport"),
-            ("*Old Field* Airport", "Airport"))
+            fc._name_diff("Bombay Chhatrapati Shivaji Airport",
+                          "Mumbai Chhatrapati Shivaji Airport"),
+            ("*Bombay* Chhatrapati Shivaji Airport",
+             "**Mumbai** Chhatrapati Shivaji Airport"))
+        self.assertEqual(fc._name_diff("Kiev Zhuliany", "Kyiv Zhuliany"),
+                         ("Ki*e*v Zhuliany", "K**y**iv Zhuliany"))
 
     def test_name_diff_escapes_markdown(self):
-        self.assertEqual(fc._name_diff("A_B Field", "A_B *Star* Field"),
-                         ("A\\_B Field", "A\\_B **\\*Star\\*** Field"))
+        self.assertEqual(fc._name_diff("A_B Field", "A_B Star* Field"),
+                         ("A\\_B Field", "A\\_B **Star\\*** Field"))
 
     def test_name_line_with_missing_side_is_plain(self):
         self.assertEqual(fc._name_line(None, "New"), 'Name: — → "New"')
