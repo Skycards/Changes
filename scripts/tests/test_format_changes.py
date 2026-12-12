@@ -154,6 +154,41 @@ class AirportsTest(unittest.TestCase):
         self.assertIn("      \\- City: Queens " + fc.ARROW + " New York", msg)
         self.assertIn("      \\- Region: New York " + fc.ARROW + " New Jersey", msg)
 
+    def test_updated_pin_move_and_elevation(self):
+        old = self._ap(lat=-25.037216, lon=33.627483, alt=26)
+        new = self._ap(lat=-24.895617, lon=33.752995, alt=399)
+        msg, _ = fc.format_airports([old], [new], "L")
+        self.assertIn("### Updated (1)", msg)
+        self.assertIn("\\- Position moved 20.2 km ↗ northeast: -25.037216, 33.627483 "
+                      + fc.ARROW + " [-24.895617, 33.752995](<https://www.google.com/maps?q=-24.895617,33.752995>)", msg)
+        self.assertIn("\\- Elevation: 26 ft " + fc.ARROW + " 399 ft (+373 ft)", msg)
+
+    def test_float_noise_in_position_is_not_an_update(self):
+        old = self._ap(lat=52.308601, lon=4.76389, alt=-11)
+        new = self._ap(lat=52.30860100001, lon=4.76389, alt=-11)
+        msg, _ = fc.format_airports([old], [new], "L")
+        self.assertNotIn("Updated", msg)
+
+    def test_tiny_pin_move_and_small_alt_not_an_update(self):
+        old = self._ap(lat=52.308601, lon=4.76389, alt=-11)
+        new = self._ap(lat=52.308650, lon=4.76389, alt=-10)
+        msg, tldr = fc.format_airports([old], [new], "L")
+        self.assertNotIn("Updated (1)", msg)
+        self.assertEqual(tldr, "Miscellaneous airports changes (non-gameplay)")
+
+    def test_tiny_pin_move_hidden_next_to_real_change(self):
+        old = self._ap(lat=52.308601, lon=4.76389, city="Amsterdam")
+        new = self._ap(lat=52.308650, lon=4.76389, city="Haarlemmermeer")
+        msg, _ = fc.format_airports([old], [new], "L")
+        self.assertIn("City: Amsterdam", msg)
+        self.assertNotIn("Position", msg)
+
+    def test_updated_name_marks_word_changes(self):
+        old = self._ap(name="Schiphol Airport")
+        new = self._ap(name="Amsterdam Schiphol Airport")
+        msg, _ = fc.format_airports([old], [new], "L")
+        self.assertIn('\\- Name: "Schiphol Airport" → "**Amsterdam** Schiphol Airport"', msg)
+
     def test_losing_iata_counts_as_removed(self):
         # Upstream never deletes airports; it nulls iata/icao but keeps the id
         # row. Such an airport is effectively removed, not a silent update.
@@ -366,7 +401,7 @@ class ComparisonTest(unittest.TestCase):
         ap["lid"] = "TEB"
         new = {"countries": self._country("United States", "US", fr24=1, changed=[ap])}
         msg, _ = fc.format_comparison({"countries": {}}, new, set(), set(), "L")
-        self.assertIn("(`TEB`/`KTEB`/`TEB`): name", msg)
+        self.assertIn("(`TEB`/`KTEB`/`TEB`)\n      \\- Name", msg)
 
     def test_new_to_be_added_listed(self):
         old = {"countries": {}}
@@ -434,7 +469,7 @@ class ComparisonTest(unittest.TestCase):
         self.assertIn(
             "    ~ [McKinney National Airport]"
             "(<https://www.flightradar24.com/data/airports/DTX>) "
-            "(`DTX`/`KTKI`): IATA QQT → DTX", msg)
+            "(`DTX`/`KTKI`)\n      \\- IATA: QQT → DTX", msg)
         self.assertIn("1 to update", tldr)
 
     def test_updated_name_clause(self):
@@ -444,7 +479,7 @@ class ComparisonTest(unittest.TestCase):
             changed=[self._chg("New Name", "AMS", "EHAM",
                                {"name": {"old": "Old Name", "new": "New Name"}})])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
-        self.assertIn(': name "Old Name" → "New Name"', msg)
+        self.assertIn('\\- Name: "*Old* Name" → "**New** Name"', msg)
 
     def test_updated_state_move_groups_under_new_state(self):
         old = {"countries": {}}
@@ -457,7 +492,7 @@ class ComparisonTest(unittest.TestCase):
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
         self.assertIn("District of Columbia", msg)
         self.assertNotIn("Virginia", msg)
-        self.assertIn(": state VA → DC", msg)
+        self.assertIn("\\- State: VA → DC", msg)
 
     def test_updated_rename_and_move_multi_clause(self):
         old = {"countries": {}}
@@ -470,7 +505,7 @@ class ComparisonTest(unittest.TestCase):
                                 "iata": {"old": "QQT", "new": "DTX"}},
                                "US-TX")])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
-        self.assertIn(": IATA QQT → DTX, state VA → TX", msg)
+        self.assertIn("\\- IATA: QQT → DTX\n      \\- State: VA → TX", msg)
 
     def test_updated_unknown_field_renders_generic_clause(self):
         # A future tracked field still gets a clause, after the known four.
@@ -481,7 +516,180 @@ class ComparisonTest(unittest.TestCase):
                                {"city": {"old": "Old Town", "new": "New Town"},
                                 "iata": {"old": "QRT", "new": "RTM"}})])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
-        self.assertIn(": IATA QRT → RTM, CITY Old Town → New Town", msg)
+        self.assertIn("\\- IATA: QRT → RTM\n    \\- CITY: Old Town → New Town", msg)
+
+    def test_name_diff_marks_changed_character_blocks(self):
+        cases = [
+            (("Bujumbura International Airport",
+              "Bujumbura Melchior Ndadaye International Airport"),
+             ("Bujumbura International Airport",
+              "Bujumbura **Melchior Ndadaye** International Airport")),
+            (("Pasir Pangaraan Airport", "Pasir Pangarayan Airport"),
+             ("Pasir Pangaraan Airport", "Pasir Pangara**y**an Airport")),
+            (("Gafsa Ksar International", "Gafsa Ksar International Airport"),
+             ("Gafsa Ksar International", "Gafsa Ksar International **Airport**")),
+            (("Accra Kotoka Intl Airport", "Accra Kotoka International Airport"),
+             ("Accra Kotoka Intl Airport", "Accra Kotoka **International** Airport")),
+            (("Old Field Airport", "Airport"),
+             ("*Old Field* Airport", "Airport")),
+            (("Old Field Airport", "New Town Airport"),
+             ("*Old Field* Airport", "**New Town** Airport")),
+        ]
+        for (old, new), expected in cases:
+            self.assertEqual(fc._name_diff(old, new), expected, old)
+
+    def test_name_diff_folds_stray_shared_letters_into_one_block(self):
+        # "Mbeya" -> "Songwe" shares an "e"; without folding the old name would
+        # read "*Mb*e*ya*".
+        old_md, new_md = fc._name_diff("Mbeya Airport", "Songwe Airport")
+        self.assertEqual(old_md, "*Mbeya* Airport")
+        self.assertEqual(new_md, "**Songwe** Airport")
+
+    def test_name_diff_half_changed_word_marked_whole(self):
+        self.assertEqual(
+            fc._name_diff("Bombay Chhatrapati Shivaji Airport",
+                          "Mumbai Chhatrapati Shivaji Airport"),
+            ("*Bombay* Chhatrapati Shivaji Airport",
+             "**Mumbai** Chhatrapati Shivaji Airport"))
+        self.assertEqual(fc._name_diff("Kiev Zhuliany", "Kyiv Zhuliany"),
+                         ("Ki*e*v Zhuliany", "K**y**iv Zhuliany"))
+
+    def test_name_diff_escapes_markdown(self):
+        self.assertEqual(fc._name_diff("A_B Field", "A_B Star* Field"),
+                         ("A\\_B Field", "A\\_B **Star\\*** Field"))
+
+    def test_name_line_with_missing_side_is_plain(self):
+        self.assertEqual(fc._name_line(None, "New"), 'Name: — → "New"')
+
+    def test_compass_directions(self):
+        self.assertEqual(fc._compass((0, 0), (1, 0)), "N")
+        self.assertEqual(fc._compass((0, 0), (-1, -1)), "SW")
+        self.assertEqual(fc._compass((0, 0), (0, 1)), "E")
+        self.assertEqual(fc._compass((10, 10), (9.9, 10.1)), "SE")
+
+    def test_updated_position_clause_km_and_new_coords(self):
+        old = {"countries": {}}
+        new = {"countries": self._country(
+            "Mozambique", "MZ", fr24=1, sky=1,
+            changed=[self._chg("Xai-Xai Airport", "VJB", "FQXA",
+                               {"position": {"old": {"lat": -25.037216, "lon": 33.627483},
+                                             "new": {"lat": -24.895617, "lon": 33.752995},
+                                             "distance_km": 20.1993}})])}
+        msg, _ = fc.format_comparison(old, new, set(), set(), "L")
+        self.assertIn("\\- Position moved 20.2 km ↗ northeast: -25.037216, 33.627483 → "
+                      "[-24.895617, 33.752995](<https://www.google.com/maps?q=-24.895617,33.752995>)", msg)
+
+    def test_updated_position_clause_metres_under_1km(self):
+        old = {"countries": {}}
+        new = {"countries": self._country(
+            "Burundi", "BI", fr24=1, sky=1,
+            changed=[self._chg("Bujumbura", "BJM", "HBBA",
+                               {"position": {"old": {"lat": -3.32401, "lon": 29.31851},
+                                             "new": {"lat": -3.322198, "lon": 29.318241},
+                                             "distance_km": 0.2037}})])}
+        msg, _ = fc.format_comparison(old, new, set(), set(), "L")
+        self.assertIn("\\- Position moved 204 m ↑ north: -3.32401, 29.31851 → "
+                      "[-3.322198, 29.318241](<https://www.google.com/maps?q=-3.322198,29.318241>)", msg)
+
+    def test_updated_alt_clause_and_order(self):
+        old = {"countries": {}}
+        new = {"countries": self._country(
+            "Tunisia", "TN", fr24=1, sky=1,
+            changed=[self._chg("Gabes", "GAE", "DTTG",
+                               {"alt": {"old": 26, "new": 399},
+                                "position": {"old": {"lat": 1, "lon": 1},
+                                             "new": {"lat": 1.001, "lon": 1},
+                                             "distance_km": 0.111},
+                                "name": {"old": "A", "new": "Gabes"}})])}
+        msg, _ = fc.format_comparison(old, new, set(), set(), "L")
+        self.assertIn('(`GAE`/`DTTG`)\n'
+                      '    \\- Name: "*A*" → "**Gabes**"\n'
+                      '    \\- Position moved 111 m ↑ north: 1, 1 → [1.001, 1](<https://www.google.com/maps?q=1.001,1>)\n'
+                      '    \\- Elevation: 26 ft → 399 ft (+373 ft)', msg)
+
+    def test_updated_alt_zero_renders_as_number(self):
+        old = {"countries": {}}
+        new = {"countries": self._country(
+            "Netherlands", "NL", fr24=1, sky=1,
+            changed=[self._chg("Rotterdam", "RTM", "EHRD",
+                               {"alt": {"old": 0, "new": -15}})])}
+        msg, _ = fc.format_comparison(old, new, set(), set(), "L")
+        self.assertIn("\\- Elevation: 0 ft → -15 ft", msg)
+
+    def _pos(self, km, new=(1.0, 1.0)):
+        return {"old": {"lat": 1.0, "lon": 1.0},
+                "new": {"lat": new[0], "lon": new[1]}, "distance_km": km}
+
+    def test_tiny_pin_move_alone_hidden_and_not_counted(self):
+        new = {"countries": self._country(
+            "Namibia", "NA", fr24=1, sky=1,
+            changed=[self._chg("Arandis", "ADI", "FYAR",
+                               {"position": self._pos(0.004)})])}
+        msg, tldr = fc.format_comparison({"countries": {}}, new, set(), set(), "L")
+        self.assertEqual((msg, tldr), ("", ""))
+        self.assertEqual(fc._overall(new)[1], 0)
+
+    def test_tiny_pin_move_and_small_alt_hidden_next_to_real_change(self):
+        new = {"countries": self._country(
+            "Namibia", "NA", fr24=1, sky=1,
+            changed=[self._chg("Arandis", "ADI", "FYAR",
+                               {"icao": {"old": "FAAR", "new": "FYAR"},
+                                "position": self._pos(0.004),
+                                "alt": {"old": 2287, "new": 2286}})])}
+        msg, tldr = fc.format_comparison({"countries": {}}, new, set(), set(), "L")
+        self.assertIn("\\- ICAO: FAAR → FYAR", msg)
+        self.assertNotIn("Position", msg)
+        self.assertNotIn("Elevation", msg)
+        self.assertIn("1 to update (1 ICAO)", tldr)
+
+    def test_move_at_threshold_is_shown(self):
+        new = {"countries": self._country(
+            "Namibia", "NA", fr24=1, sky=1,
+            changed=[self._chg("Arandis", "ADI", "FYAR",
+                               {"position": self._pos(0.05, (1.00045, 1.0)),
+                                "alt": {"old": 100, "new": 110}})])}
+        msg, _ = fc.format_comparison({"countries": {}}, new, set(), set(), "L")
+        self.assertIn("Position moved 50 m ↑ north", msg)
+        self.assertIn("Elevation: 100 ft → 110 ft (+10 ft)", msg)
+
+    def test_airport_gaining_a_change_is_reannounced(self):
+        old_chg = [self._chg("Bujumbura", "BJM", "HBBA",
+                             {"name": {"old": "A", "new": "Bujumbura"}})]
+        new_chg = [self._chg("Bujumbura", "BJM", "HBBA",
+                             {"name": {"old": "A", "new": "Bujumbura"},
+                              "position": self._pos(0.2, (1.0018, 1.0))})]
+        old = {"countries": self._country("Burundi", "BI", fr24=1, sky=1, changed=old_chg)}
+        new = {"countries": self._country("Burundi", "BI", fr24=1, sky=1, changed=new_chg)}
+        msg, tldr = fc.format_comparison(old, new, set(), set(), "L")
+        self.assertIn("**To be updated** (new)", msg)
+        self.assertIn('\\- Name: "*A*" → "**Bujumbura**"', msg)
+        self.assertIn("Position moved 200 m", msg)
+        self.assertIn("1 to update (1 name, 1 pin moved)", tldr)
+
+    def test_airport_with_new_value_for_same_field_is_reannounced(self):
+        mk = lambda lat: [self._chg("X", "XXX", "XXXX",
+                                    {"position": self._pos(1.0, (lat, 1.0))})]
+        old = {"countries": self._country("Burundi", "BI", fr24=1, sky=1, changed=mk(1.01))}
+        new = {"countries": self._country("Burundi", "BI", fr24=1, sky=1, changed=mk(1.02))}
+        msg, _ = fc.format_comparison(old, new, set(), set(), "L")
+        self.assertIn("**To be updated** (new)", msg)
+
+    def test_partially_fixed_airport_not_reannounced(self):
+        old = {"countries": self._country(
+            "Burundi", "BI", fr24=1, sky=1,
+            changed=[self._chg("X", "XXX", "XXXX",
+                               {"name": {"old": "A", "new": "X"},
+                                "icao": {"old": "QQQQ", "new": "XXXX"}})])}
+        new = {"countries": self._country(
+            "Burundi", "BI", fr24=1, sky=1,
+            changed=[self._chg("X", "XXX", "XXXX",
+                               {"icao": {"old": "QQQQ", "new": "XXXX"}})])}
+        msg, _ = fc.format_comparison(old, new, set(), set(), "L")
+        self.assertNotIn("**To be updated**", msg)
+
+    def test_compass_arrow_before_word_and_east_reads_clearly(self):
+        line = fc._position_line((0.0, 0.0), (0.0, 0.01))
+        self.assertTrue(line.startswith("Position moved 1.1 km → east: 0, 0 → ["), line)
 
     def test_updated_null_change_entry_tolerated(self):
         old = {"countries": {}}
@@ -490,7 +698,7 @@ class ComparisonTest(unittest.TestCase):
             changed=[self._chg("Rotterdam", "RTM", "EHRD", {"iata": None})])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
         self.assertIn("~ [Rotterdam]", msg)
-        self.assertIn(": IATA — → —", msg)
+        self.assertIn("\\- IATA: — → —", msg)
 
     def test_updated_empty_value_renders_dash(self):
         old = {"countries": {}}
@@ -499,7 +707,7 @@ class ComparisonTest(unittest.TestCase):
             changed=[self._chg("Rotterdam", "RTM", "EHRD",
                                {"icao": {"old": "", "new": "EHRD"}})])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
-        self.assertIn(": ICAO — → EHRD", msg)
+        self.assertIn("\\- ICAO: — → EHRD", msg)
 
     def test_updated_country_move_falls_back_to_full_codes(self):
         old = {"countries": {}}
@@ -508,8 +716,8 @@ class ComparisonTest(unittest.TestCase):
             changed=[self._chg("Moved Field", "BZV", "FCBB",
                                {"placeCode": {"old": "CG", "new": "CD"}}, "CD")])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
-        self.assertIn("): CG → CD", msg)
-        self.assertNotIn("state CG", msg)
+        self.assertIn("\\- Country: CG → CD", msg)
+        self.assertNotIn("State: CG", msg)
 
     def test_updated_section_between_added_and_removed(self):
         old = {"countries": {}}
@@ -809,7 +1017,20 @@ class ComparisonHelpersTest(unittest.TestCase):
     def test_comparison_tldr_update_clause(self):
         self.assertEqual(
             fc._comparison_tldr(2, 1, 3, 0, 0, 10),
-            "Airport comparison: 2 to add · 1 to update · 3 to remove (10 to add)")
+            "Airport comparison: 2 to add · 1 to update · 3 to remove (10 to add in total)")
+        # The backlog total is dropped when it equals the listed additions.
+        self.assertEqual(fc._comparison_tldr(3, 0, 0, 0, 0, 3),
+                         "Airport comparison: 3 to add")
+        self.assertEqual(
+            fc._comparison_tldr(0, 4, 0, 0, 0, 3, "2 pins moved, 1 ICAO"),
+            "Airport comparison: 4 to update (2 pins moved, 1 ICAO) (3 to add in total)")
+
+    def test_change_breakdown_most_common_first(self):
+        recs = [{"changes": {"icao": {}, "position": {}}},
+                {"changes": {"position": {}, "alt": {}}},
+                {"changes": {"name": {}}}]
+        self.assertEqual(fc._change_breakdown(recs),
+                         "2 pins moved, 1 ICAO, 1 name, 1 elevation")
         self.assertNotIn("to update", fc._comparison_tldr(1, 0, 0, 0, 0, 5))
 
 

@@ -4,6 +4,7 @@ Script to compare Flightradar24 airport counts with our airports.json data
 """
 
 import json
+import math
 import sys
 import time
 from collections import Counter
@@ -209,7 +210,12 @@ def compare_mobile_airports(mobile_rows: List[Dict], airports_data: Dict,
             fields = ('name', 'iata', 'icao')
             if 'lid' in ours:
                 fields += ('lid',)
+            if 'alt' in ours:
+                fields += ('alt',)
             changes = _airport_field_changes(ours, row, fields)
+            position = _position_change(ours, row)
+            if position:
+                changes['position'] = position
             if changes:
                 iso = (ours.get('placeCode') or '').split('-')[0]
                 record = _added_airport_record(row, ours.get('placeCode') or iso)
@@ -637,10 +643,60 @@ def _airport_field_changes(ours: Dict, fr24: Dict, fields: Tuple[str, ...]) -> D
         if field == 'name':
             if ' '.join((old or '').split()) == ' '.join((new or '').split()):
                 continue
+        elif field == 'alt':
+            # 0 ft is a real elevation, not "empty"; FR24 sends some
+            # altitudes as strings ("-1"), so compare numerically.
+            old, new = _as_number(old), _as_number(new)
+            if old == new:
+                continue
         elif (old or '') == (new or ''):
             continue
         changes[field] = {'old': old, 'new': new}
     return changes
+
+
+def _as_number(value):
+    """Coerce a numeric string ("-1", "12.5") to int/float; else unchanged."""
+    if isinstance(value, str):
+        try:
+            number = float(value.strip())
+        except ValueError:
+            return value
+        return int(number) if number.is_integer() else number
+    return value
+
+
+# Coordinates are compared at 6 decimals (~0.1 m), the precision both feeds
+# publish, so float formatting noise can never read as a pin move.
+COORD_DECIMALS = 6
+
+
+def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    """Great-circle distance in km between two lat/lon points."""
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dlat, dlon = p2 - p1, math.radians(lon2 - lon1)
+    h = (math.sin(dlat / 2) ** 2
+         + math.cos(p1) * math.cos(p2) * math.sin(dlon / 2) ** 2)
+    return 2 * 6371.0088 * math.asin(math.sqrt(h))
+
+
+def _position_change(ours: Dict, fr24: Dict) -> Optional[Dict]:
+    """{'old': {lat, lon}, 'new': {lat, lon}, 'distance_km'} when the pin
+    moved, else None. Skipped when either side lacks coordinates."""
+    coords = []
+    for row in (ours, fr24):
+        lat, lon = row.get('lat'), row.get('lon')
+        if not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)):
+            return None
+        coords.append((round(lat, COORD_DECIMALS), round(lon, COORD_DECIMALS)))
+    (old_lat, old_lon), (new_lat, new_lon) = coords
+    if (old_lat, old_lon) == (new_lat, new_lon):
+        return None
+    return {
+        'old': {'lat': old_lat, 'lon': old_lon},
+        'new': {'lat': new_lat, 'lon': new_lon},
+        'distance_km': round(_haversine_km(old_lat, old_lon, new_lat, new_lon), 3),
+    }
 
 
 def _country_record(country_name: str, iso_code: str, fr24_count: int,

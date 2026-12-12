@@ -1,7 +1,10 @@
 """Format Skycards data changes into Markdown Discord messages (stdlib only)."""
 
 import argparse
+import difflib
 import json
+import math
+import re
 import sys
 
 import country_data as cd
@@ -216,12 +219,232 @@ def _airport_line(r, marker):
     return f"{marker} {label} ({codes})" if codes else f"{marker} {label}"
 
 
+def _coords(r):
+    """(lat, lon) rounded to 6 decimals (~0.1 m), or None when missing, so
+    float formatting noise never reads as a pin move."""
+    lat, lon = r.get("lat"), r.get("lon")
+    if not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)):
+        return None
+    return (round(lat, 6), round(lon, 6))
+
+
+def _fmt_coords(c):
+    if not c:
+        return "N/A"
+    # Fixed 6 decimals, then trim trailing zeros: -25.03722, not -25.0372.
+    fmt = lambda v: f"{v:.6f}".rstrip("0").rstrip(".")
+    return f"{fmt(c[0])}, {fmt(c[1])}"
+
+
+def _haversine_km(a, b):
+    """Great-circle distance in km between two (lat, lon) tuples."""
+    lat1, lon1, lat2, lon2 = map(math.radians, (*a, *b))
+    h = (math.sin((lat2 - lat1) / 2) ** 2
+         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)
+    return 2 * 6371.0088 * math.asin(math.sqrt(h))
+
+
+_COMPASS = ("N", "NE", "E", "SE", "S", "SW", "W", "NW")
+_COMPASS_WORDS = {"N": "↑ north", "NE": "↗ northeast", "E": "→ east",
+                  "SE": "↘ southeast", "S": "↓ south", "SW": "↙ southwest",
+                  "W": "← west", "NW": "↖ northwest"}
+
+# Discord hides changes below these (airport_differences.json keeps them):
+# FR24 re-sourcing an airport's data shifts pins a few metres and elevations
+# by a foot, which nobody acts on.
+MIN_PIN_MOVE_KM = 0.05
+MIN_ALT_CHANGE_FT = 10
+
+
+def _compass(a, b):
+    """8-point compass direction of travel from (lat, lon) a to b."""
+    lat1, lon1, lat2, lon2 = map(math.radians, (*a, *b))
+    dlon = lon2 - lon1
+    x = math.sin(dlon) * math.cos(lat2)
+    y = (math.cos(lat1) * math.sin(lat2)
+         - math.sin(lat1) * math.cos(lat2) * math.cos(dlon))
+    bearing = (math.degrees(math.atan2(x, y)) + 360) % 360
+    return _COMPASS[int((bearing + 22.5) // 45) % 8]
+
+
+def _map_link(c):
+    """New pin coordinates as a masked Google Maps link (one click to see
+    where the pin has to go)."""
+    text = _fmt_coords(c)
+    return f"[{text}](<https://www.google.com/maps?q={text.replace(' ', '')}>)"
+
+
+def _position_line(old, new, km=None):
+    """"Position moved 20.2 km ↙ southwest: OLD → [NEW](map)"; km defaults
+    to the computed distance. Without both coordinates: "Position: OLD → NEW"."""
+    coords = f"{_fmt_coords(old)} {ARROW} {_map_link(new) if new else 'N/A'}"
+    if not (old and new):
+        return f"Position: {coords}"
+    if km is None:
+        km = _haversine_km(old, new)
+    dist = f"{km * 1000:.0f} m" if km < 1 else f"{km:.1f} km"
+    return f"Position moved {dist} {_COMPASS_WORDS[_compass(old, new)]}: {coords}"
+
+
+def _is_number(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _fmt_alt(v):
+    return f"{v} ft" if _is_number(v) else "N/A"
+
+
+def _elevation_line(old, new):
+    """"Elevation: 5623 ft → 4420 ft (-1203 ft)"."""
+    delta = f" ({new - old:+g} ft)" if _is_number(old) and _is_number(new) else ""
+    return f"Elevation: {_fmt_alt(old)} {ARROW} {_fmt_alt(new)}{delta}"
+
+
+def _small_move(old, new, km=None):
+    """True for a pin move below MIN_PIN_MOVE_KM (both coordinates known)."""
+    if not (old and new):
+        return False
+    if not _is_number(km):
+        km = _haversine_km(old, new)
+    return km < MIN_PIN_MOVE_KM
+
+
+def _small_alt_change(old, new):
+    """True for an elevation change below MIN_ALT_CHANGE_FT (both known)."""
+    return (_is_number(old) and _is_number(new)
+            and abs(new - old) < MIN_ALT_CHANGE_FT)
+
+
 AIRPORT_CHANGE_FIELDS = [
     ("Name", lambda r: r.get("name") or ""),
     ("City", lambda r: r.get("city") or ""),
     ("Country", lambda r: cd.country_name(cd.parse_place_code(r.get("placeCode"))[0])),
     ("Region", lambda r: cd.parse_place_code(r.get("placeCode"))[1] or ""),
+    ("Position", _coords),
+    ("Elevation", lambda r: r.get("alt")),
 ]
+
+
+_MD_SPECIAL = str.maketrans({c: "\\" + c for c in "\\*_~`|"})
+
+
+# Unchanged runs shorter than this (and without a space) between two changed
+# blocks are folded into one block, so a stray shared letter can't split it.
+_MIN_NAME_ANCHOR = 3
+
+
+def _change_mask(text, changed):
+    """Grow a per-character changed mask into readable blocks: a word with
+    at least half its characters changed is marked whole (so "Songwe" vs
+    "Mbeya" isn't split by their shared "e", while "Pangara**y**an" keeps
+    its single letter), short in-word anchors between changes are folded
+    in, and a space between two changed characters joins their blocks."""
+    mask = list(changed)
+    for m in re.finditer(r"\S+", text):
+        span = range(m.start(), m.end())
+        if sum(mask[i] for i in span) * 2 >= len(span):
+            for i in span:
+                mask[i] = True
+    for m in re.finditer(r"\S+", text):
+        i = m.start()
+        while i < m.end():
+            if mask[i]:
+                i += 1
+                continue
+            j = i
+            while j < m.end() and not mask[j]:
+                j += 1
+            if (i > m.start() and j < m.end() and mask[i - 1] and mask[j]
+                    and j - i < _MIN_NAME_ANCHOR):
+                for k in range(i, j):
+                    mask[k] = True
+            i = j
+    for i, ch in enumerate(text):
+        if ch == " " and 0 < i < len(text) - 1 and mask[i - 1] and mask[i + 1]:
+            mask[i] = True
+    return mask
+
+
+def _diff_segments(a, b):
+    """Character diff of a vs b as two [(text, changed)] lists, with changed
+    characters grouped into contiguous blocks."""
+    ca, cb = [False] * len(a), [False] * len(b)
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(
+            None, a, b, autojunk=False).get_opcodes():
+        if op != "equal":
+            ca[i1:i2] = [True] * (i2 - i1)
+            cb[j1:j2] = [True] * (j2 - j1)
+    out = []
+    for text, changed in ((a, ca), (b, cb)):
+        segs = []
+        for ch, flag in zip(text, _change_mask(text, changed)):
+            if segs and segs[-1][1] == flag:
+                segs[-1][0] += ch
+            else:
+                segs.append([ch, flag])
+        out.append(segs)
+    return out
+
+
+def _mark(segments, marker):
+    """Render [(text, changed)] with changed blocks wrapped in marker; edge
+    whitespace stays outside the markers so Discord renders them."""
+    parts = []
+    for text, changed in segments:
+        core = text.strip()
+        if not changed or not core:
+            parts.append(text.translate(_MD_SPECIAL))
+            continue
+        lead = text[:len(text) - len(text.lstrip())]
+        trail = text[len(text.rstrip()):]
+        parts.append(f"{lead}{marker}{core.translate(_MD_SPECIAL)}{marker}{trail}")
+    return "".join(parts)
+
+
+def _name_diff(old, new):
+    """(old_md, new_md): character diff of two names, with removed blocks
+    *italic* in the old name and added blocks **bold** in the new one."""
+    a = " ".join((old or "").split())
+    b = " ".join((new or "").split())
+    old_segs, new_segs = _diff_segments(a, b)
+    return _mark(old_segs, "*"), _mark(new_segs, "**")
+
+
+def _name_line(old, new):
+    """'Name: "Bujumbura International" → "Bujumbura **Ndadaye** International"'."""
+    if not old or not new:
+        quoted = lambda v: f'"{v}"' if v else _change_val(v)
+        return f"Name: {quoted(old)} {ARROW} {quoted(new)}"
+    old_md, new_md = _name_diff(old, new)
+    return f'Name: "{old_md}" {ARROW} "{new_md}"'
+
+
+def _airport_change_line(label, old, new):
+    """One `\- Label: old → new` sub-bullet for an updated airport."""
+    if label == "Position":
+        return f"  \\- {_position_line(old, new)}"
+    if label == "Elevation":
+        return f"  \\- {_elevation_line(old, new)}"
+    if label == "Name":
+        return f"  \\- {_name_line(old, new)}"
+    return f"  \\- {label}: {na(old)} {ARROW} {na(new)}"
+
+
+def _visible_airport_changes(o, n):
+    """[(label, old, new)] for the fields worth showing on an updated
+    airport: every differing field, minus tiny pin moves and elevation
+    changes."""
+    out = []
+    for label, fn in AIRPORT_CHANGE_FIELDS:
+        old, new = fn(o), fn(n)
+        if old == new:
+            continue
+        if label == "Position" and _small_move(old, new):
+            continue
+        if label == "Elevation" and _small_alt_change(old, new):
+            continue
+        out.append((label, old, new))
+    return out
 
 
 AIRPORT_MAJOR_SIZE = 4000  # size >= this => "major" (unlockable) airport
@@ -337,6 +560,7 @@ def format_airports(old_rows, new_rows, link):
     old_rows = [r for r in old_rows if r.get("iata")]
     new_rows = [r for r in new_rows if r.get("iata")]
     added, updated, removed = diff(old_rows, new_rows, "id", AIRPORT_CHANGE_FIELDS)
+    updated = [(o, n) for o, n in updated if _visible_airport_changes(o, n)]
     became_major, became_minor = _size_transitions(old_rows, new_rows)
     if not (added or updated or removed or became_major or became_minor):
         return _misc_message("airports", link)
@@ -351,9 +575,8 @@ def format_airports(old_rows, new_rows, link):
     def updated_entry(pair):
         o, n = pair
         out = [_airport_line(n, "~")]
-        for label, fn in AIRPORT_CHANGE_FIELDS:
-            if fn(o) != fn(n):
-                out.append(f"  \\- {label}: {na(fn(o))} {ARROW} {na(fn(n))}")
+        for label, old, new in _visible_airport_changes(o, n):
+            out.append(_airport_change_line(label, old, new))
         return out
 
     updated_md = render_geo(updated, lambda t: t[1].get("placeCode"),
@@ -375,11 +598,38 @@ def format_airports(old_rows, new_rows, link):
     return msg, _tldr("Airports", added, updated, removed)
 
 
+def _visible_changes(changes):
+    """A changed airport's `changes` map minus tiny pin moves and elevation
+    changes (Discord only; the JSON keeps everything)."""
+    out = {}
+    for field, entry in (changes or {}).items():
+        e = entry or {}
+        if field == "position" and _small_move(
+                _coords(e.get("old") or {}), _coords(e.get("new") or {}),
+                e.get("distance_km")):
+            continue
+        if field == "alt" and _small_alt_change(e.get("old"), e.get("new")):
+            continue
+        out[field] = entry
+    return out
+
+
+def _hidden_change(record):
+    """True when every field in a changed record's map is too small to show."""
+    return bool(record.get("changes")) and not _visible_changes(record["changes"])
+
+
+def _visible_changed(country):
+    return [r for r in country.get("changed_airports", []) if not _hidden_change(r)]
+
+
 def _comparison_records(diffs, kind):
     """Flatten airport_differences.json into airport-like records for one side."""
     records = []
     for iso, info in diffs.get("countries", {}).items():
         for ap in info.get(kind, []):
+            if kind == "changed_airports" and _hidden_change(ap):
+                continue
             records.append({
                 "name": ap.get("name"),
                 "iata": ap.get("iata") or None,
@@ -390,7 +640,7 @@ def _comparison_records(diffs, kind):
                 # countries nest by state; fall back to the bare country ISO.
                 "placeCode": ap.get("placeCode") or iso,
                 # Only changed_airports records carry a changes map.
-                "changes": ap.get("changes") or {},
+                "changes": _visible_changes(ap.get("changes")),
             })
     return records
 
@@ -405,7 +655,8 @@ def _comparison_line(r, marker):
     return f"{marker} {label} ({codes})" if codes else f"{marker} {label}"
 
 
-_CHANGE_CLAUSE_ORDER = ("iata", "icao", "lid", "name", "placeCode")
+_CHANGE_CLAUSE_ORDER = ("iata", "icao", "lid", "name", "placeCode",
+                        "position", "alt")
 
 
 def _change_val(value):
@@ -413,31 +664,44 @@ def _change_val(value):
 
 
 def _change_clause(field, old, new):
-    """One "old → new" clause for a changed airport's `changes` entry."""
+    """"Label: old → new" for one field of a changed airport's `changes`."""
     if field == "placeCode":
         if "-" in (old or "") and "-" in (new or ""):
             # Both sides state-qualified -> just the subdivision codes.
-            return (f"state {old.split('-', 1)[1]} {ARROW} "
+            return (f"State: {old.split('-', 1)[1]} {ARROW} "
                     f"{new.split('-', 1)[1]}")
-        return f"{_change_val(old)} {ARROW} {_change_val(new)}"
+        label = "Place" if "-" in (old or "") + (new or "") else "Country"
+        return f"{label}: {_change_val(old)} {ARROW} {_change_val(new)}"
+    if field == "alt":
+        return _elevation_line(old, new)
     if field == "name":
-        quoted = lambda v: f'"{v}"' if v else _change_val(v)
-        return f"name {quoted(old)} {ARROW} {quoted(new)}"
-    return f"{field.upper()} {_change_val(old)} {ARROW} {_change_val(new)}"
+        return _name_line(old, new)
+    return f"{field.upper()}: {_change_val(old)} {ARROW} {_change_val(new)}"
+
+
+def _position_clause(entry):
+    """"Position: OLD → NEW (20.2 km SW)" for a changed airport's position
+    entry; NEW is where the pin has to go."""
+    old = _coords(entry.get("old") or {})
+    new = _coords(entry.get("new") or {})
+    km = entry.get("distance_km")
+    km = km if isinstance(km, (int, float)) else None
+    return _position_line(old, new, km)
 
 
 def _changed_line(r):
-    """`~` line for a changed airport: the _comparison_line lead plus one
-    comma-joined clause per differing field."""
+    """Lines for a changed airport: the `~` _comparison_line lead, then one
+    `\\- Label: old → new` sub-bullet per differing field (same layout as
+    the airports update's Updated section)."""
     changes = r.get("changes") or {}
     fields = [f for f in _CHANGE_CLAUSE_ORDER if f in changes]
-    # Future tracked fields still get a (generic) clause, after the known four.
+    # Future tracked fields still get a (generic) clause, after the known ones.
     fields += sorted(f for f in changes if f not in _CHANGE_CLAUSE_ORDER)
-    clauses = [_change_clause(f, (changes[f] or {}).get("old"),
-                              (changes[f] or {}).get("new"))
+    clauses = [_position_clause(changes[f] or {}) if f == "position"
+               else _change_clause(f, (changes[f] or {}).get("old"),
+                                   (changes[f] or {}).get("new"))
                for f in fields]
-    line = _comparison_line(r, "~")
-    return f"{line}: {', '.join(clauses)}" if clauses else line
+    return [_comparison_line(r, "~")] + [f"  \\- {c}" for c in clauses]
 
 
 def _airport_idents(airports_data):
@@ -537,20 +801,61 @@ def _overall(new_diffs):
     from the new file."""
     countries = (new_diffs or {}).get("countries", {})
     to_add = sum(len(c.get("added_airports", [])) for c in countries.values())
-    to_update = sum(len(c.get("changed_airports", [])) for c in countries.values())
+    to_update = sum(len(_visible_changed(c)) for c in countries.values())
     to_remove = sum(len(c.get("removed_airports", [])) for c in countries.values())
     n = sum(1 for c in countries.values()
-            if c.get("added_airports") or c.get("changed_airports")
+            if c.get("added_airports") or _visible_changed(c)
             or c.get("removed_airports"))
     return to_add, to_update, to_remove, n
 
 
-def _comparison_tldr(n_add, n_upd, n_rem, n_count, resolved, to_add):
+def _change_signature(changes):
+    """{(field, new value)} for a changed record, to spot new changes on an
+    airport that was already on the worklist."""
+    return {(field, json.dumps((entry or {}).get("new"), sort_keys=True))
+            for field, entry in (changes or {}).items()}
+
+
+def _grown_changes(old_idx, new_idx):
+    """Records on the worklist in both versions that gained a change (a new
+    field, or a new value for one) — news, unlike a partial fix."""
+    return [new_idx[i] for i in sorted(set(old_idx) & set(new_idx))
+            if _change_signature(new_idx[i].get("changes"))
+            - _change_signature(old_idx[i].get("changes"))]
+
+
+_CHANGE_KIND_LABELS = {
+    "position": ("pin moved", "pins moved"), "alt": ("elevation", "elevations"),
+    "iata": ("IATA", "IATA"), "icao": ("ICAO", "ICAO"), "lid": ("LID", "LID"),
+    "name": ("name", "names"), "placeCode": ("place", "places"),
+}
+
+
+def _change_breakdown(records):
+    """"14 pins moved, 15 ICAO, 3 names" over the listed changed records,
+    most common first."""
+    counts = {}
+    for r in records:
+        for field in r.get("changes") or {}:
+            counts[field] = counts.get(field, 0) + 1
+    order = list(_CHANGE_CLAUSE_ORDER)
+    ranked = sorted(counts, key=lambda f: (-counts[f], order.index(f)
+                                           if f in order else len(order), f))
+    parts = []
+    for field in ranked:
+        one, many = _CHANGE_KIND_LABELS.get(field, (field, field))
+        parts.append(f"{counts[field]} {one if counts[field] == 1 else many}")
+    return ", ".join(parts)
+
+
+def _comparison_tldr(n_add, n_upd, n_rem, n_count, resolved, to_add,
+                     upd_breakdown=""):
     clauses = []
     if n_add:
         clauses.append(f"{n_add} to add")
     if n_upd:
-        clauses.append(f"{n_upd} to update")
+        detail = f" ({upd_breakdown})" if upd_breakdown else ""
+        clauses.append(f"{n_upd} to update{detail}")
     if n_rem:
         clauses.append(f"{n_rem} to remove")
     if n_count:
@@ -559,7 +864,10 @@ def _comparison_tldr(n_add, n_upd, n_rem, n_count, resolved, to_add):
         clauses.append(f"{resolved} resolved")
     if not clauses:
         return ""
-    return f"Airport comparison: {' · '.join(clauses)} ({to_add:,} to add)"
+    # The backlog total only adds information when it differs from the
+    # newly listed additions.
+    total = "" if to_add == n_add else f" ({to_add:,} to add in total)"
+    return f"Airport comparison: {' · '.join(clauses)}{total}"
 
 
 def format_comparison(old_diffs, new_diffs, old_iatas, new_iatas, link):
@@ -581,9 +889,11 @@ def format_comparison(old_diffs, new_diffs, old_iatas, new_iatas, link):
     new_add, res_add, sky_add = _classify_side(
         _cmp_index(old_diffs, "added_airports"),
         _cmp_index(new_diffs, "added_airports"), old_iatas, new_iatas)
+    old_chg_idx = _cmp_index(old_diffs, "changed_airports")
+    new_chg_idx = _cmp_index(new_diffs, "changed_airports")
     new_chg, res_chg, sky_chg = _classify_side(
-        _cmp_index(old_diffs, "changed_airports"),
-        _cmp_index(new_diffs, "changed_airports"), old_iatas, new_iatas)
+        old_chg_idx, new_chg_idx, old_iatas, new_iatas)
+    new_chg += _grown_changes(old_chg_idx, new_chg_idx)
     new_rem, res_rem, sky_rem = _classify_side(
         _cmp_index(old_diffs, "removed_airports"),
         _cmp_index(new_diffs, "removed_airports"), old_iatas, new_iatas)
@@ -606,7 +916,7 @@ def format_comparison(old_diffs, new_diffs, old_iatas, new_iatas, link):
     if new_chg:
         parts += ["**To be updated** (new)",
                   render_geo(new_chg, place, name_key,
-                             lambda r: [_changed_line(r)], with_region=True), ""]
+                             _changed_line, with_region=True), ""]
     if new_rem:
         parts += ["**To be removed** (new)",
                   render_geo(new_rem, place, name_key,
@@ -627,7 +937,8 @@ def format_comparison(old_diffs, new_diffs, old_iatas, new_iatas, link):
     parts += [overall, "", f"For all changes see [commit](<{link}>)"]
 
     tldr = _comparison_tldr(len(new_add), len(new_chg), len(new_rem),
-                            len(count_changes), resolved, to_add)
+                            len(count_changes), resolved, to_add,
+                            _change_breakdown(new_chg))
     return "\n".join(parts), tldr
 
 

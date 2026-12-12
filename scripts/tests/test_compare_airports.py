@@ -216,6 +216,59 @@ class CompareMobileAirportsTest(unittest.TestCase):
         added = diffs["DE"]["added_airports"][0]
         self.assertEqual(added["lid"], "ZZZ")
 
+    def test_position_change_reported_with_distance(self):
+        diffs, _ = self.compare(
+            [_mobile_row(lat=-24.895617, lon=33.752995)],
+            [_our_row(lat=-25.037216, lon=33.627483)])
+        changes = diffs["DE"]["changed_airports"][0]["changes"]
+        self.assertEqual(changes["position"]["old"],
+                         {"lat": -25.037216, "lon": 33.627483})
+        self.assertEqual(changes["position"]["new"],
+                         {"lat": -24.895617, "lon": 33.752995})
+        self.assertAlmostEqual(changes["position"]["distance_km"], 20.199, places=2)
+
+    def test_identical_position_is_no_change(self):
+        diffs, _ = self.compare(
+            [_mobile_row(lat=50.8219, lon=6.1848)],
+            [_our_row(lat=50.8219, lon=6.1848)])
+        self.assertEqual(diffs, {})
+
+    def test_sub_microdegree_float_noise_is_no_change(self):
+        diffs, _ = self.compare(
+            [_mobile_row(lat=50.8219, lon=6.1848)],
+            [_our_row(lat=50.82190000001, lon=6.18479999999)])
+        self.assertEqual(diffs, {})
+
+    def test_position_ignored_when_our_row_has_no_coordinates(self):
+        diffs, _ = self.compare([_mobile_row()], [_our_row()])
+        self.assertEqual(diffs, {})
+
+    def test_alt_change_reported_once_our_data_has_the_field(self):
+        diffs, _ = self.compare(
+            [_mobile_row(alt=399)],
+            [_our_row(alt=26)])
+        self.assertEqual(diffs["DE"]["changed_airports"][0]["changes"],
+                         {"alt": {"old": 26, "new": 399}})
+
+    def test_alt_numeric_string_equals_int(self):
+        # FR24 sends some altitudes as strings, e.g. "-1".
+        diffs, _ = self.compare([_mobile_row(alt="-1")], [_our_row(alt=-1)])
+        self.assertEqual(diffs, {})
+
+    def test_alt_string_change_reported_as_number(self):
+        diffs, _ = self.compare([_mobile_row(alt="40")], [_our_row(alt=-1)])
+        self.assertEqual(diffs["DE"]["changed_airports"][0]["changes"],
+                         {"alt": {"old": -1, "new": 40}})
+
+    def test_alt_zero_vs_zero_is_no_change(self):
+        diffs, _ = self.compare([_mobile_row(alt=0)], [_our_row(alt=0)])
+        self.assertEqual(diffs, {})
+
+    def test_alt_zero_vs_set_is_a_change(self):
+        diffs, _ = self.compare([_mobile_row(alt=12)], [_our_row(alt=0)])
+        self.assertEqual(diffs["DE"]["changed_airports"][0]["changes"],
+                         {"alt": {"old": 0, "new": 12}})
+
     def test_name_change_whitespace_insensitive(self):
         diffs, _ = self.compare(
             [_mobile_row(name="Aachen  Merzbruck Airport")],
