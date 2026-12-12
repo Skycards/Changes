@@ -1,6 +1,7 @@
 """Format Skycards data changes into Markdown Discord messages (stdlib only)."""
 
 import argparse
+import difflib
 import json
 import math
 import sys
@@ -323,12 +324,46 @@ AIRPORT_CHANGE_FIELDS = [
 ]
 
 
+_MD_SPECIAL = str.maketrans({c: "\\" + c for c in "\\*_~`|"})
+
+
+def _name_diff(old, new):
+    """(old_md, new_md): word-level diff of two names, with removed words
+    *italic* in the old name and added words **bold** in the new one.
+    Neighbouring changed words share one span."""
+    a, b = (old or "").split(), (new or "").split()
+    esc = lambda words: " ".join(w.translate(_MD_SPECIAL) for w in words)
+    old_parts, new_parts = [], []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(
+            None, a, b, autojunk=False).get_opcodes():
+        if op == "equal":
+            old_parts.append(esc(a[i1:i2]))
+            new_parts.append(esc(b[j1:j2]))
+            continue
+        if i2 > i1:
+            old_parts.append(f"*{esc(a[i1:i2])}*")
+        if j2 > j1:
+            new_parts.append(f"**{esc(b[j1:j2])}**")
+    return " ".join(old_parts), " ".join(new_parts)
+
+
+def _name_line(old, new):
+    """'Name: "Bujumbura International" → "Bujumbura **Ndadaye** International"'."""
+    if not old or not new:
+        quoted = lambda v: f'"{v}"' if v else _change_val(v)
+        return f"Name: {quoted(old)} {ARROW} {quoted(new)}"
+    old_md, new_md = _name_diff(old, new)
+    return f'Name: "{old_md}" {ARROW} "{new_md}"'
+
+
 def _airport_change_line(label, old, new):
     """One `\- Label: old → new` sub-bullet for an updated airport."""
     if label == "Position":
         return f"  \\- {_position_line(old, new)}"
     if label == "Elevation":
         return f"  \\- {_elevation_line(old, new)}"
+    if label == "Name":
+        return f"  \\- {_name_line(old, new)}"
     return f"  \\- {label}: {na(old)} {ARROW} {na(new)}"
 
 
@@ -577,8 +612,7 @@ def _change_clause(field, old, new):
     if field == "alt":
         return _elevation_line(old, new)
     if field == "name":
-        quoted = lambda v: f'"{v}"' if v else _change_val(v)
-        return f"Name: {quoted(old)} {ARROW} {quoted(new)}"
+        return _name_line(old, new)
     return f"{field.upper()}: {_change_val(old)} {ARROW} {_change_val(new)}"
 
 

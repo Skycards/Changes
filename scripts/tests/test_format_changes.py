@@ -183,6 +183,12 @@ class AirportsTest(unittest.TestCase):
         self.assertIn("City: Amsterdam", msg)
         self.assertNotIn("Position", msg)
 
+    def test_updated_name_marks_word_changes(self):
+        old = self._ap(name="Schiphol Airport")
+        new = self._ap(name="Amsterdam Schiphol Airport")
+        msg, _ = fc.format_airports([old], [new], "L")
+        self.assertIn('\\- Name: "Schiphol Airport" → "**Amsterdam** Schiphol Airport"', msg)
+
     def test_losing_iata_counts_as_removed(self):
         # Upstream never deletes airports; it nulls iata/icao but keeps the id
         # row. Such an airport is effectively removed, not a silent update.
@@ -473,7 +479,7 @@ class ComparisonTest(unittest.TestCase):
             changed=[self._chg("New Name", "AMS", "EHAM",
                                {"name": {"old": "Old Name", "new": "New Name"}})])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
-        self.assertIn('\\- Name: "Old Name" → "New Name"', msg)
+        self.assertIn('\\- Name: "*Old* Name" → "**New** Name"', msg)
 
     def test_updated_state_move_groups_under_new_state(self):
         old = {"countries": {}}
@@ -511,6 +517,29 @@ class ComparisonTest(unittest.TestCase):
                                 "iata": {"old": "QRT", "new": "RTM"}})])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
         self.assertIn("\\- IATA: QRT → RTM\n    \\- CITY: Old Town → New Town", msg)
+
+    def test_name_diff_bolds_added_and_italicises_removed_words(self):
+        self.assertEqual(
+            fc._name_diff("Bujumbura International Airport",
+                          "Bujumbura Melchior Ndadaye International Airport"),
+            ("Bujumbura International Airport",
+             "Bujumbura **Melchior Ndadaye** International Airport"))
+        self.assertEqual(
+            fc._name_diff("Pasir Pangaraan Airport", "Pasir Pangarayan Airport"),
+            ("Pasir *Pangaraan* Airport", "Pasir **Pangarayan** Airport"))
+        self.assertEqual(
+            fc._name_diff("Gafsa Ksar International", "Gafsa Ksar International Airport"),
+            ("Gafsa Ksar International", "Gafsa Ksar International **Airport**"))
+        self.assertEqual(
+            fc._name_diff("Old Field Airport", "Airport"),
+            ("*Old Field* Airport", "Airport"))
+
+    def test_name_diff_escapes_markdown(self):
+        self.assertEqual(fc._name_diff("A_B Field", "A_B *Star* Field"),
+                         ("A\\_B Field", "A\\_B **\\*Star\\*** Field"))
+
+    def test_name_line_with_missing_side_is_plain(self):
+        self.assertEqual(fc._name_line(None, "New"), 'Name: — → "New"')
 
     def test_compass_directions(self):
         self.assertEqual(fc._compass((0, 0), (1, 0)), "N")
@@ -554,7 +583,7 @@ class ComparisonTest(unittest.TestCase):
                                 "name": {"old": "A", "new": "Gabes"}})])}
         msg, _ = fc.format_comparison(old, new, set(), set(), "L")
         self.assertIn('(`GAE`/`DTTG`)\n'
-                      '    \\- Name: "A" → "Gabes"\n'
+                      '    \\- Name: "*A*" → "**Gabes**"\n'
                       '    \\- Position moved 111 m ↑ north: 1, 1 → [1.001, 1](<https://www.google.com/maps?q=1.001,1>)\n'
                       '    \\- Elevation: 26 ft → 399 ft (+373 ft)', msg)
 
@@ -613,7 +642,7 @@ class ComparisonTest(unittest.TestCase):
         new = {"countries": self._country("Burundi", "BI", fr24=1, sky=1, changed=new_chg)}
         msg, tldr = fc.format_comparison(old, new, set(), set(), "L")
         self.assertIn("**To be updated** (new)", msg)
-        self.assertIn('\\- Name: "A" → "Bujumbura"', msg)
+        self.assertIn('\\- Name: "*A*" → "**Bujumbura**"', msg)
         self.assertIn("Position moved 200 m", msg)
         self.assertIn("1 to update (1 name, 1 pin moved)", tldr)
 
