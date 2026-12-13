@@ -1,7 +1,7 @@
 {
   "summary": {
-    "total_countries_with_differences": 21,
-    "total_added_airports": 3,
+    "total_countries_with_differences": 24,
+    "total_added_airports": 7,
     "total_removed_airports": 3,
     "total_changed_airports": 29
   },
@@ -786,6 +786,26 @@
       "removed_count": 1,
       "changed_count": 0
     },
+    "TG": {
+      "country_name": "Togo",
+      "iso_code": "TG",
+      "fr24_count": 2,
+      "skycards_count": 1,
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Niamtougou International Airport",
+          "iata": "LRL",
+          "icao": "DXNG",
+          "placeCode": "TG"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 1,
+      "removed_count": 0,
+      "changed_count": 0
+    },
     "TN": {
       "country_name": "Tunisia",
       "iso_code": "TN",
@@ -1041,6 +1061,52 @@
       "added_count": 0,
       "removed_count": 0,
       "changed_count": 1
+    },
+    "ZA": {
+      "country_name": "South Africa",
+      "iso_code": "ZA",
+      "fr24_count": 53,
+      "skycards_count": 51,
+      "difference": 2,
+      "added_airports": [
+        {
+          "name": "Sabi Sabi Airport",
+          "iata": "GSS",
+          "icao": "FASE",
+          "placeCode": "ZA"
+        },
+        {
+          "name": "Potchefstroom Airport",
+          "iata": "PCF",
+          "icao": "FAPS",
+          "placeCode": "ZA"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 2,
+      "removed_count": 0,
+      "changed_count": 0
+    },
+    "ZW": {
+      "country_name": "Zimbabwe",
+      "iso_code": "ZW",
+      "fr24_count": 8,
+      "skycards_count": 7,
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Bumi Airport",
+          "iata": "BZH",
+          "icao": "FVBM",
+          "placeCode": "ZW"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 1,
+      "removed_count": 0,
+      "changed_count": 0
     }
   }
 }
