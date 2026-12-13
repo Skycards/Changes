@@ -1,9 +1,9 @@
 {
   "summary": {
-    "total_countries_with_differences": 24,
-    "total_added_airports": 7,
+    "total_countries_with_differences": 25,
+    "total_added_airports": 10,
     "total_removed_airports": 3,
-    "total_changed_airports": 29
+    "total_changed_airports": 50
   },
   "countries": {
     "BD": {
@@ -198,6 +198,409 @@
       "removed_airports": [],
       "changed_airports": [
         {
+          "name": "Ankang Fuqiang Airport",
+          "iata": "AKA",
+          "icao": "ZLAK",
+          "placeCode": "CN-SN",
+          "changes": {
+            "alt": {
+              "old": 849,
+              "new": 1205
+            },
+            "position": {
+              "old": {
+                "lat": 32.708099,
+                "lon": 108.931046
+              },
+              "new": {
+                "lat": 32.756886,
+                "lon": 108.874512
+              },
+              "distance_km": 7.576
+            }
+          }
+        },
+        {
+          "name": "Baotou Erliban Airport",
+          "iata": "BAV",
+          "icao": "ZBOW",
+          "placeCode": "CN-NM",
+          "changes": {
+            "alt": {
+              "old": 123,
+              "new": 3308
+            },
+            "position": {
+              "old": {
+                "lat": 40.55999,
+                "lon": 109.996902
+              },
+              "new": {
+                "lat": 40.559902,
+                "lon": 109.997543
+              },
+              "distance_km": 0.055
+            }
+          }
+        },
+        {
+          "name": "Changde Taohuayuan Airport",
+          "iata": "CGD",
+          "icao": "ZGCD",
+          "placeCode": "CN-HN",
+          "changes": {
+            "alt": {
+              "old": 8366,
+              "new": 129
+            },
+            "position": {
+              "old": {
+                "lat": 28.91888,
+                "lon": 111.640198
+              },
+              "new": {
+                "lat": 28.91893,
+                "lon": 111.639679
+              },
+              "distance_km": 0.051
+            }
+          }
+        },
+        {
+          "name": "Dunhuang Mogao International Airport",
+          "iata": "DNH",
+          "icao": "ZLDH",
+          "placeCode": "CN-GS",
+          "changes": {
+            "name": {
+              "old": "Dunhuang Airport",
+              "new": "Dunhuang Mogao International Airport"
+            },
+            "alt": {
+              "old": 9186,
+              "new": 3691
+            },
+            "position": {
+              "old": {
+                "lat": 40.16111,
+                "lon": 94.809158
+              },
+              "new": {
+                "lat": 40.161598,
+                "lon": 94.806915
+              },
+              "distance_km": 0.198
+            }
+          }
+        },
+        {
+          "name": "Ordos Ejin Horo Airport",
+          "iata": "DSN",
+          "icao": "ZBDS",
+          "placeCode": "CN-NM",
+          "changes": {
+            "alt": {
+              "old": 213,
+              "new": 4573
+            },
+            "position": {
+              "old": {
+                "lat": 39.493889,
+                "lon": 109.862221
+              },
+              "new": {
+                "lat": 39.493614,
+                "lon": 109.859802
+              },
+              "distance_km": 0.21
+            }
+          }
+        },
+        {
+          "name": "Hohhot Shengle International Airport",
+          "iata": "HET",
+          "icao": "ZBHH",
+          "placeCode": "CN-NM",
+          "changes": {
+            "name": {
+              "old": "Hohhot Baita International Airport",
+              "new": "Hohhot Shengle International Airport"
+            },
+            "alt": {
+              "old": 3556,
+              "new": 3383
+            },
+            "position": {
+              "old": {
+                "lat": 40.851421,
+                "lon": 111.824097
+              },
+              "new": {
+                "lat": 40.477768,
+                "lon": 111.564781
+              },
+              "distance_km": 46.954
+            }
+          }
+        },
+        {
+          "name": "Huai'an Lianshui Airport",
+          "iata": "HIA",
+          "icao": "ZSSH",
+          "placeCode": "CN-JS",
+          "changes": {
+            "alt": {
+              "old": 23,
+              "new": 27
+            },
+            "position": {
+              "old": {
+                "lat": 33.777222,
+                "lon": 119.147781
+              },
+              "new": {
+                "lat": 33.793018,
+                "lon": 119.126961
+              },
+              "distance_km": 2.605
+            }
+          }
+        },
+        {
+          "name": "Ulanhot Airport",
+          "iata": "HLH",
+          "icao": "ZBUL",
+          "placeCode": "CN-NM",
+          "changes": {
+            "alt": {
+              "old": 125,
+              "new": 978
+            },
+            "position": {
+              "old": {
+                "lat": 46.194439,
+                "lon": 122.008598
+              },
+              "new": {
+                "lat": 46.198624,
+                "lon": 122.004707
+              },
+              "distance_km": 0.553
+            }
+          }
+        },
+        {
+          "name": "Hengyang Nanyue Airport",
+          "iata": "HNY",
+          "icao": "ZGHY",
+          "placeCode": "CN-HN",
+          "changes": {
+            "alt": {
+              "old": 5167,
+              "new": 358
+            },
+            "position": {
+              "old": {
+                "lat": 26.721945,
+                "lon": 112.618057
+              },
+              "new": {
+                "lat": 26.721838,
+                "lon": 112.617828
+              },
+              "distance_km": 0.026
+            }
+          }
+        },
+        {
+          "name": "Yinchuan Hedong International Airport",
+          "iata": "INC",
+          "icao": "ZLIC",
+          "placeCode": "CN-NX",
+          "changes": {
+            "alt": {
+              "old": 131,
+              "new": 3734
+            },
+            "position": {
+              "old": {
+                "lat": 38.322769,
+                "lon": 106.393303
+              },
+              "new": {
+                "lat": 38.321102,
+                "lon": 106.392159
+              },
+              "distance_km": 0.211
+            }
+          }
+        },
+        {
+          "name": "Jiayuguan Airport",
+          "iata": "JGN",
+          "icao": "ZLJQ",
+          "placeCode": "CN-GS",
+          "changes": {
+            "alt": {
+              "old": 5112,
+              "new": 5104
+            },
+            "position": {
+              "old": {
+                "lat": 39.830002,
+                "lon": 98.410004
+              },
+              "new": {
+                "lat": 39.858955,
+                "lon": 98.339218
+              },
+              "distance_km": 6.847
+            }
+          }
+        },
+        {
+          "name": "Ji'an Airport",
+          "iata": "JGS",
+          "icao": "ZSJA",
+          "placeCode": "CN-JX",
+          "changes": {
+            "alt": {
+              "old": 98,
+              "new": 287
+            },
+            "position": {
+              "old": {
+                "lat": 26.899721,
+                "lon": 114.737503
+              },
+              "new": {
+                "lat": 26.85811,
+                "lon": 114.741394
+              },
+              "distance_km": 4.643
+            }
+          }
+        },
+        {
+          "name": "Longyan Guanzhishan Airport",
+          "iata": "LCX",
+          "icao": "ZSLO",
+          "placeCode": "CN-FJ",
+          "changes": {
+            "icao": {
+              "old": "ZSLD",
+              "new": "ZSLO"
+            },
+            "alt": {
+              "old": 1225,
+              "new": 1224
+            },
+            "position": {
+              "old": {
+                "lat": 25.6747,
+                "lon": 116.747002
+              },
+              "new": {
+                "lat": 25.675014,
+                "lon": 116.745735
+              },
+              "distance_km": 0.132
+            }
+          }
+        },
+        {
+          "name": "Luoyang Beijiao Airport",
+          "iata": "LYA",
+          "icao": "ZHLY",
+          "placeCode": "CN-HA",
+          "changes": {
+            "alt": {
+              "old": 8202,
+              "new": 855
+            },
+            "position": {
+              "old": {
+                "lat": 34.741112,
+                "lon": 112.388298
+              },
+              "new": {
+                "lat": 34.74131,
+                "lon": 112.387871
+              },
+              "distance_km": 0.045
+            }
+          }
+        },
+        {
+          "name": "Baishan Changbaishan Airport",
+          "iata": "NBS",
+          "icao": "ZYBS",
+          "placeCode": "CN-JL",
+          "changes": {
+            "position": {
+              "old": {
+                "lat": 42.088055,
+                "lon": 127.548889
+              },
+              "new": {
+                "lat": 42.065342,
+                "lon": 127.602089
+              },
+              "distance_km": 5.065
+            }
+          }
+        },
+        {
+          "name": "Tongliao Airport",
+          "iata": "TGO",
+          "icao": "ZBTL",
+          "placeCode": "CN-NM",
+          "changes": {
+            "alt": {
+              "old": 144,
+              "new": 606
+            },
+            "position": {
+              "old": {
+                "lat": 43.55666,
+                "lon": 122.199699
+              },
+              "new": {
+                "lat": 43.556175,
+                "lon": 122.199326
+              },
+              "distance_km": 0.062
+            }
+          }
+        },
+        {
+          "name": "Tangshan Sannuhe Airport",
+          "iata": "TVS",
+          "icao": "ZLDH",
+          "placeCode": "CN-HE",
+          "changes": {
+            "icao": {
+              "old": "ZBTS",
+              "new": "ZLDH"
+            },
+            "alt": {
+              "old": 34,
+              "new": 36
+            },
+            "position": {
+              "old": {
+                "lat": 39.718784,
+                "lon": 117.99791
+              },
+              "new": {
+                "lat": 39.717808,
+                "lon": 118.002823
+              },
+              "distance_km": 0.434
+            }
+          }
+        },
+        {
           "name": "Huangshan Tunxi International Airport",
           "iata": "TXN",
           "icao": "ZSTX",
@@ -219,11 +622,107 @@
               "distance_km": 0.128
             }
           }
+        },
+        {
+          "name": "Wuyishan Airport",
+          "iata": "WUS",
+          "icao": "ZSWY",
+          "placeCode": "CN-FJ",
+          "changes": {
+            "alt": {
+              "old": 614,
+              "new": 634
+            },
+            "position": {
+              "old": {
+                "lat": 27.716667,
+                "lon": 117.966667
+              },
+              "new": {
+                "lat": 27.70668,
+                "lon": 118.00312
+              },
+              "distance_km": 3.756
+            }
+          }
+        },
+        {
+          "name": "Xilinhot Airport",
+          "iata": "XIL",
+          "icao": "ZBXH",
+          "placeCode": "CN-NM",
+          "changes": {
+            "alt": {
+              "old": 5906,
+              "new": 3314
+            },
+            "position": {
+              "old": {
+                "lat": 43.91555,
+                "lon": 115.963799
+              },
+              "new": {
+                "lat": 43.913624,
+                "lon": 115.961609
+              },
+              "distance_km": 0.277
+            }
+          }
+        },
+        {
+          "name": "Yichun Mingyueshan Airport",
+          "iata": "YIC",
+          "icao": "ZSYC",
+          "placeCode": "CN-JX",
+          "changes": {
+            "alt": {
+              "old": 131,
+              "new": 412
+            },
+            "position": {
+              "old": {
+                "lat": 27.803333,
+                "lon": 114.30806
+              },
+              "new": {
+                "lat": 27.802893,
+                "lon": 114.307175
+              },
+              "distance_km": 0.1
+            }
+          }
+        },
+        {
+          "name": "Zhongwei Shapotou Airport  Article Talk",
+          "iata": "ZHY",
+          "icao": "ZLZW",
+          "placeCode": "CN-NX",
+          "changes": {
+            "name": {
+              "old": "Zhongwei Airport",
+              "new": "Zhongwei Shapotou Airport  Article Talk"
+            },
+            "alt": {
+              "old": 4050,
+              "new": 4065
+            },
+            "position": {
+              "old": {
+                "lat": 37.568935,
+                "lon": 105.152527
+              },
+              "new": {
+                "lat": 37.57296,
+                "lon": 105.151199
+              },
+              "distance_km": 0.463
+            }
+          }
         }
       ],
       "added_count": 0,
       "removed_count": 0,
-      "changed_count": 1
+      "changed_count": 22
     },
     "EG": {
       "country_name": "Egypt",
@@ -325,6 +824,26 @@
       "added_count": 0,
       "removed_count": 0,
       "changed_count": 2
+    },
+    "GN": {
+      "country_name": "Guinea",
+      "iso_code": "GN",
+      "fr24_count": 2,
+      "skycards_count": 1,
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Nzerekore Airport",
+          "iata": "NZE",
+          "icao": "GUNZ",
+          "placeCode": "GN"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 1,
+      "removed_count": 0,
+      "changed_count": 0
     },
     "ID": {
       "country_name": "Indonesia",
@@ -559,10 +1078,17 @@
     "NG": {
       "country_name": "Nigeria",
       "iso_code": "NG",
-      "fr24_count": 26,
+      "fr24_count": 27,
       "skycards_count": 26,
-      "difference": 0,
-      "added_airports": [],
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Port Harcourt City Airport",
+          "iata": "PHG",
+          "icao": "",
+          "placeCode": "NG"
+        }
+      ],
       "removed_airports": [],
       "changed_airports": [
         {
@@ -589,7 +1115,7 @@
           }
         }
       ],
-      "added_count": 0,
+      "added_count": 1,
       "removed_count": 0,
       "changed_count": 1
     },
@@ -1065,14 +1591,20 @@
     "ZA": {
       "country_name": "South Africa",
       "iso_code": "ZA",
-      "fr24_count": 53,
+      "fr24_count": 54,
       "skycards_count": 51,
-      "difference": 2,
+      "difference": 3,
       "added_airports": [
         {
           "name": "Sabi Sabi Airport",
           "iata": "GSS",
           "icao": "FASE",
+          "placeCode": "ZA"
+        },
+        {
+          "name": "Kajjansi Airport",
+          "iata": "KJJ",
+          "icao": "HUKJ",
           "placeCode": "ZA"
         },
         {
@@ -1084,7 +1616,7 @@
       ],
       "removed_airports": [],
       "changed_airports": [],
-      "added_count": 2,
+      "added_count": 3,
       "removed_count": 0,
       "changed_count": 0
     },
