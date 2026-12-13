@@ -1,9 +1,9 @@
 {
   "summary": {
-    "total_countries_with_differences": 26,
+    "total_countries_with_differences": 38,
     "total_added_airports": 10,
-    "total_removed_airports": 3,
-    "total_changed_airports": 102
+    "total_removed_airports": 9,
+    "total_changed_airports": 127
   },
   "countries": {
     "BD": {
@@ -1310,6 +1310,32 @@
       "removed_count": 0,
       "changed_count": 46
     },
+    "DE": {
+      "country_name": "Germany",
+      "iso_code": "DE",
+      "fr24_count": 149,
+      "skycards_count": 151,
+      "difference": -2,
+      "added_airports": [],
+      "removed_airports": [
+        {
+          "name": "Oschersleben Airport",
+          "iata": "FRF",
+          "icao": "EDOL",
+          "placeCode": "DE"
+        },
+        {
+          "name": "Hildesheim Airport",
+          "iata": "ZNO",
+          "icao": "EDVM",
+          "placeCode": "DE"
+        }
+      ],
+      "changed_airports": [],
+      "added_count": 0,
+      "removed_count": 2,
+      "changed_count": 0
+    },
     "EG": {
       "country_name": "Egypt",
       "iso_code": "EG",
@@ -1411,6 +1437,60 @@
       "removed_count": 0,
       "changed_count": 2
     },
+    "FR": {
+      "country_name": "France",
+      "iso_code": "FR",
+      "fr24_count": 160,
+      "skycards_count": 162,
+      "difference": -2,
+      "added_airports": [],
+      "removed_airports": [
+        {
+          "name": "Arcachon La Teste-de-Buch Airport",
+          "iata": "XAC",
+          "icao": "LFCH",
+          "placeCode": "FR"
+        },
+        {
+          "name": "Moulins Montbeugny Airport",
+          "iata": "XMU",
+          "icao": "LFHY",
+          "placeCode": "FR"
+        }
+      ],
+      "changed_airports": [
+        {
+          "name": "Poitiers Biard Airport",
+          "iata": "PIS",
+          "icao": "LFBI",
+          "placeCode": "FR",
+          "changes": {
+            "name": {
+              "old": "Poitiers – Biard Airport",
+              "new": "Poitiers Biard Airport"
+            },
+            "alt": {
+              "old": 423,
+              "new": 389
+            },
+            "position": {
+              "old": {
+                "lat": 46.587502,
+                "lon": 0.306667
+              },
+              "new": {
+                "lat": 46.587364,
+                "lon": 0.30684
+              },
+              "distance_km": 0.02
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 2,
+      "changed_count": 1
+    },
     "GN": {
       "country_name": "Guinea",
       "iso_code": "GN",
@@ -1464,6 +1544,29 @@
                 "lon": 122.568954
               },
               "distance_km": 0.022
+            }
+          }
+        },
+        {
+          "name": "Siborong-Borong Silangit Airport",
+          "iata": "DTB",
+          "icao": "WIMN",
+          "placeCode": "ID",
+          "changes": {
+            "alt": {
+              "old": 1420,
+              "new": 4661
+            },
+            "position": {
+              "old": {
+                "lat": 2.259722,
+                "lon": 98.995277
+              },
+              "new": {
+                "lat": 2.259704,
+                "lon": 98.985939
+              },
+              "distance_km": 1.038
             }
           }
         },
@@ -1821,11 +1924,122 @@
               "new": "WAGS"
             }
           }
+        },
+        {
+          "name": "Sanana Emalamo Airport",
+          "iata": "SQN",
+          "icao": "WAES",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WAPN",
+              "new": "WAES"
+            }
+          }
+        },
+        {
+          "name": "Saumlaki Mathilda Batlayeri Airport",
+          "iata": "SXK",
+          "icao": "WAPS",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WAPI",
+              "new": "WAPS"
+            },
+            "alt": {
+              "old": 219,
+              "new": 467
+            },
+            "position": {
+              "old": {
+                "lat": -7.988139,
+                "lon": 131.304825
+              },
+              "new": {
+                "lat": -7.847586,
+                "lon": 131.335571
+              },
+              "distance_km": 15.991
+            }
+          }
+        },
+        {
+          "name": "Tanjung Balai Raja Haji Abdullah Airport",
+          "iata": "TJB",
+          "icao": "WIDT",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WIBT",
+              "new": "WIDT"
+            }
+          }
+        },
+        {
+          "name": "Tanjung Pandan Buluh Tumbang Airport",
+          "iata": "TJQ",
+          "icao": "WIKT",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WIKD",
+              "new": "WIKT"
+            }
+          }
+        },
+        {
+          "name": "Tanjung Selor Tanjung Harapan Airport",
+          "iata": "TJS",
+          "icao": "WAQD",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WAGD",
+              "new": "WAQD"
+            }
+          }
+        },
+        {
+          "name": "Ternate Babullah Airport",
+          "iata": "TTE",
+          "icao": "WAEE",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WAMT",
+              "new": "WAEE"
+            }
+          }
+        },
+        {
+          "name": "Waghete Airport",
+          "iata": "WET",
+          "icao": "WABA",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WABG",
+              "new": "WABA"
+            }
+          }
+        },
+        {
+          "name": "Wasior Airport",
+          "iata": "WSR",
+          "icao": "WAUW",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WASW",
+              "new": "WAUW"
+            }
+          }
         }
       ],
       "added_count": 0,
       "removed_count": 0,
-      "changed_count": 25
+      "changed_count": 34
     },
     "IN": {
       "country_name": "India",
@@ -1952,6 +2166,288 @@
       "added_count": 0,
       "removed_count": 0,
       "changed_count": 2
+    },
+    "KZ": {
+      "country_name": "Kazakhstan",
+      "iso_code": "KZ",
+      "fr24_count": 25,
+      "skycards_count": 25,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Semey International Airport",
+          "iata": "PLX",
+          "icao": "UASS",
+          "placeCode": "KZ",
+          "changes": {
+            "name": {
+              "old": "Semipalatinsk Semey Airport",
+              "new": "Semey International Airport"
+            },
+            "alt": {
+              "old": 761,
+              "new": 691
+            },
+            "position": {
+              "old": {
+                "lat": 50.351299,
+                "lon": 80.23436
+              },
+              "new": {
+                "lat": 50.351849,
+                "lon": 80.23497
+              },
+              "distance_km": 0.075
+            }
+          }
+        },
+        {
+          "name": "Petropavl Airport",
+          "iata": "PPK",
+          "icao": "UACP",
+          "placeCode": "KZ",
+          "changes": {
+            "name": {
+              "old": "Petropavl",
+              "new": "Petropavl Airport"
+            },
+            "alt": {
+              "old": 413,
+              "new": 446
+            },
+            "position": {
+              "old": {
+                "lat": 54.774349,
+                "lon": 69.18399
+              },
+              "new": {
+                "lat": 54.774815,
+                "lon": 69.183334
+              },
+              "distance_km": 0.067
+            }
+          }
+        },
+        {
+          "name": "Uralsk Mansuk Mametova Oral International Airport",
+          "iata": "URA",
+          "icao": "UARR",
+          "placeCode": "KZ",
+          "changes": {
+            "name": {
+              "old": "Oral Ak Zhol Airport",
+              "new": "Uralsk Mansuk Mametova Oral International Airport"
+            },
+            "alt": {
+              "old": 125,
+              "new": 121
+            },
+            "position": {
+              "old": {
+                "lat": 51.150829,
+                "lon": 51.543049
+              },
+              "new": {
+                "lat": 51.150948,
+                "lon": 51.54158
+              },
+              "distance_km": 0.103
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 3
+    },
+    "LA": {
+      "country_name": "Laos",
+      "iso_code": "LA",
+      "fr24_count": 12,
+      "skycards_count": 12,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Sam Neua Airport",
+          "iata": "NEU",
+          "icao": "VLNK",
+          "placeCode": "LA",
+          "changes": {
+            "icao": {
+              "old": "VLSN",
+              "new": "VLNK"
+            },
+            "alt": {
+              "old": 3173,
+              "new": 3548
+            },
+            "position": {
+              "old": {
+                "lat": 20.418501,
+                "lon": 104.067024
+              },
+              "new": {
+                "lat": 20.616207,
+                "lon": 104.068962
+              },
+              "distance_km": 21.985
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1
+    },
+    "MM": {
+      "country_name": "Burma Myanmar",
+      "iso_code": "MM",
+      "fr24_count": 29,
+      "skycards_count": 29,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Khamti Airport",
+          "iata": "KHM",
+          "icao": "VYKI",
+          "placeCode": "MM",
+          "changes": {
+            "alt": {
+              "old": 6000,
+              "new": 704
+            },
+            "position": {
+              "old": {
+                "lat": 25.9883,
+                "lon": 95.6744
+              },
+              "new": {
+                "lat": 25.99085,
+                "lon": 95.676346
+              },
+              "distance_km": 0.344
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1
+    },
+    "MN": {
+      "country_name": "Mongolia",
+      "iso_code": "MN",
+      "fr24_count": 12,
+      "skycards_count": 12,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Bayankhongor Airport",
+          "iata": "BYN",
+          "icao": "ZMBH",
+          "placeCode": "MN",
+          "changes": {
+            "alt": {
+              "old": 6119,
+              "new": 6094
+            },
+            "position": {
+              "old": {
+                "lat": 46.099998,
+                "lon": 100.683334
+              },
+              "new": {
+                "lat": 46.171337,
+                "lon": 100.699371
+              },
+              "distance_km": 8.028
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1
+    },
+    "MY": {
+      "country_name": "Malaysia",
+      "iso_code": "MY",
+      "fr24_count": 36,
+      "skycards_count": 36,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Bakelalan Airport",
+          "iata": "BKM",
+          "icao": "WBGQ",
+          "placeCode": "MY",
+          "changes": {
+            "icao": {
+              "old": "WBGO",
+              "new": "WBGQ"
+            }
+          }
+        },
+        {
+          "name": "Mukah Airport",
+          "iata": "MKM",
+          "icao": "WBGK",
+          "placeCode": "MY",
+          "changes": {
+            "alt": {
+              "old": 13,
+              "new": 31
+            },
+            "position": {
+              "old": {
+                "lat": 2.906944,
+                "lon": 112.074997
+              },
+              "new": {
+                "lat": 2.886224,
+                "lon": 112.040642
+              },
+              "distance_km": 4.457
+            }
+          }
+        },
+        {
+          "name": "Marudi Airport",
+          "iata": "MUR",
+          "icao": "WBGM",
+          "placeCode": "MY",
+          "changes": {
+            "alt": {
+              "old": 103,
+              "new": 65
+            },
+            "position": {
+              "old": {
+                "lat": 4.1775,
+                "lon": 114.321899
+              },
+              "new": {
+                "lat": 4.179057,
+                "lon": 114.328979
+              },
+              "distance_km": 0.804
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 3
     },
     "MZ": {
       "country_name": "Mozambique",
@@ -2141,6 +2637,156 @@
         }
       ],
       "added_count": 1,
+      "removed_count": 0,
+      "changed_count": 1
+    },
+    "NP": {
+      "country_name": "Nepal",
+      "iso_code": "NP",
+      "fr24_count": 31,
+      "skycards_count": 33,
+      "difference": -2,
+      "added_airports": [],
+      "removed_airports": [
+        {
+          "name": "Baglung Airport",
+          "iata": "BGL",
+          "icao": "VNBL",
+          "placeCode": "NP"
+        },
+        {
+          "name": "Mahendranagar Airport",
+          "iata": "XMG",
+          "icao": "VNMN",
+          "placeCode": "NP"
+        }
+      ],
+      "changed_airports": [
+        {
+          "name": "Simikot Airport",
+          "iata": "IMK",
+          "icao": "VNST",
+          "placeCode": "NP",
+          "changes": {
+            "alt": {
+              "old": 9246,
+              "new": 9724
+            },
+            "position": {
+              "old": {
+                "lat": 29.9711,
+                "lon": 81.818901
+              },
+              "new": {
+                "lat": 29.970564,
+                "lon": 81.818726
+              },
+              "distance_km": 0.062
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 2,
+      "changed_count": 1
+    },
+    "PH": {
+      "country_name": "Philippines",
+      "iso_code": "PH",
+      "fr24_count": 53,
+      "skycards_count": 53,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Catarman National Airport",
+          "iata": "CRM",
+          "icao": "RPVF",
+          "placeCode": "PH",
+          "changes": {
+            "alt": {
+              "old": 6,
+              "new": 11
+            },
+            "position": {
+              "old": {
+                "lat": 12.483333,
+                "lon": 124.583336
+              },
+              "new": {
+                "lat": 12.503638,
+                "lon": 124.637001
+              },
+              "distance_km": 6.248
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1
+    },
+    "PK": {
+      "country_name": "Pakistan",
+      "iso_code": "PK",
+      "fr24_count": 22,
+      "skycards_count": 22,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Turbat Airport",
+          "iata": "TUK",
+          "icao": "OPTU",
+          "placeCode": "PK",
+          "changes": {
+            "alt": {
+              "old": 400,
+              "new": 489
+            },
+            "position": {
+              "old": {
+                "lat": 25.983334,
+                "lon": 63.066666
+              },
+              "new": {
+                "lat": 25.986185,
+                "lon": 63.02869
+              },
+              "distance_km": 3.809
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1
+    },
+    "SA": {
+      "country_name": "Saudi Arabia",
+      "iso_code": "SA",
+      "fr24_count": 28,
+      "skycards_count": 28,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Dawadmi Domestic Airport",
+          "iata": "DWD",
+          "icao": "OEDM",
+          "placeCode": "SA",
+          "changes": {
+            "icao": {
+              "old": "OEDW",
+              "new": "OEDM"
+            }
+          }
+        }
+      ],
+      "added_count": 0,
       "removed_count": 0,
       "changed_count": 1
     },
@@ -2440,6 +3086,43 @@
       "removed_count": 0,
       "changed_count": 3
     },
+    "TR": {
+      "country_name": "Turkey",
+      "iso_code": "TR",
+      "fr24_count": 61,
+      "skycards_count": 61,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Ordu Giresun Airport",
+          "iata": "OGU",
+          "icao": "LTCB",
+          "placeCode": "TR",
+          "changes": {
+            "alt": {
+              "old": -1,
+              "new": 11
+            },
+            "position": {
+              "old": {
+                "lat": 40.967606,
+                "lon": 38.081257
+              },
+              "new": {
+                "lat": 40.967602,
+                "lon": 38.081242
+              },
+              "distance_km": 0.001
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 1
+    },
     "TZ": {
       "country_name": "Tanzania",
       "iso_code": "TZ",
@@ -2597,6 +3280,29 @@
       "removed_airports": [],
       "changed_airports": [
         {
+          "name": "Navoi International Airport",
+          "iata": "NVI",
+          "icao": "UZSA",
+          "placeCode": "UZ",
+          "changes": {
+            "alt": {
+              "old": 98,
+              "new": 1136
+            },
+            "position": {
+              "old": {
+                "lat": 40.117771,
+                "lon": 65.175003
+              },
+              "new": {
+                "lat": 40.117661,
+                "lon": 65.172768
+              },
+              "distance_km": 0.19
+            }
+          }
+        },
+        {
           "name": "Kokand Airport",
           "iata": "OQN",
           "icao": "UZFK",
@@ -2611,7 +3317,7 @@
       ],
       "added_count": 0,
       "removed_count": 0,
-      "changed_count": 1
+      "changed_count": 2
     },
     "ZA": {
       "country_name": "South Africa",
