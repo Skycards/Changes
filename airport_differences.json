@@ -1,9 +1,9 @@
 {
   "summary": {
-    "total_countries_with_differences": 25,
+    "total_countries_with_differences": 26,
     "total_added_airports": 10,
     "total_removed_airports": 3,
-    "total_changed_airports": 64
+    "total_changed_airports": 102
   },
   "countries": {
     "BD": {
@@ -294,6 +294,33 @@
           }
         },
         {
+          "name": "Baoshan Yunrui Airport",
+          "iata": "BSD",
+          "icao": "ZPBS",
+          "placeCode": "CN-YN",
+          "changes": {
+            "name": {
+              "old": "Baoshan Yunduan Airport",
+              "new": "Baoshan Yunrui Airport"
+            },
+            "alt": {
+              "old": 5514,
+              "new": 5478
+            },
+            "position": {
+              "old": {
+                "lat": 25.055182,
+                "lon": 99.16143
+              },
+              "new": {
+                "lat": 25.053883,
+                "lon": 99.167984
+              },
+              "distance_km": 0.676
+            }
+          }
+        },
+        {
           "name": "Changde Taohuayuan Airport",
           "iata": "CGD",
           "icao": "ZGCD",
@@ -336,6 +363,33 @@
                 "lon": 113.125664
               },
               "distance_km": 0.201
+            }
+          }
+        },
+        {
+          "name": "Dali Fengyi Airport",
+          "iata": "DLU",
+          "icao": "ZPDL",
+          "placeCode": "CN-YN",
+          "changes": {
+            "name": {
+              "old": "Dali Airport",
+              "new": "Dali Fengyi Airport"
+            },
+            "alt": {
+              "old": 7074,
+              "new": 7060
+            },
+            "position": {
+              "old": {
+                "lat": 25.649401,
+                "lon": 100.319
+              },
+              "new": {
+                "lat": 25.650206,
+                "lon": 100.318787
+              },
+              "distance_km": 0.092
             }
           }
         },
@@ -536,6 +590,33 @@
           }
         },
         {
+          "name": "Hotan Kungang Airport",
+          "iata": "HTN",
+          "icao": "ZWTN",
+          "placeCode": "CN-XJ",
+          "changes": {
+            "name": {
+              "old": "Hotan Airport",
+              "new": "Hotan Kungang Airport"
+            },
+            "alt": {
+              "old": 4672,
+              "new": 4643
+            },
+            "position": {
+              "old": {
+                "lat": 37.038521,
+                "lon": 79.864929
+              },
+              "new": {
+                "lat": 37.038643,
+                "lon": 79.863251
+              },
+              "distance_km": 0.15
+            }
+          }
+        },
+        {
           "name": "Yinchuan Hedong International Airport",
           "iata": "INC",
           "icao": "ZLIC",
@@ -555,6 +636,33 @@
                 "lon": 106.392159
               },
               "distance_km": 0.211
+            }
+          }
+        },
+        {
+          "name": "Qiemo Yudu Airport",
+          "iata": "IQM",
+          "icao": "ZWCM",
+          "placeCode": "CN-XJ",
+          "changes": {
+            "name": {
+              "old": "Qiemo Airport",
+              "new": "Qiemo Yudu Airport"
+            },
+            "alt": {
+              "old": 4108,
+              "new": 3992
+            },
+            "position": {
+              "old": {
+                "lat": 38.149399,
+                "lon": 85.532799
+              },
+              "new": {
+                "lat": 38.234524,
+                "lon": 85.46553
+              },
+              "distance_km": 11.143
             }
           }
         },
@@ -601,6 +709,83 @@
                 "lon": 114.741394
               },
               "distance_km": 4.643
+            }
+          }
+        },
+        {
+          "name": "Lancang Jingmai Airport",
+          "iata": "JMJ",
+          "icao": "ZPJM",
+          "placeCode": "CN-YN",
+          "changes": {
+            "alt": {
+              "old": 4055,
+              "new": 4358
+            },
+            "position": {
+              "old": {
+                "lat": 22.415833,
+                "lon": 99.786392
+              },
+              "new": {
+                "lat": 22.417725,
+                "lon": 99.784058
+              },
+              "distance_km": 0.319
+            }
+          }
+        },
+        {
+          "name": "Kashgar Laining International Airport",
+          "iata": "KHG",
+          "icao": "ZWSH",
+          "placeCode": "CN-XJ",
+          "changes": {
+            "name": {
+              "old": "Kashgar Airport",
+              "new": "Kashgar Laining International Airport"
+            },
+            "alt": {
+              "old": 4529,
+              "new": 4522
+            },
+            "position": {
+              "old": {
+                "lat": 39.542919,
+                "lon": 76.019951
+              },
+              "new": {
+                "lat": 39.542076,
+                "lon": 76.013977
+              },
+              "distance_km": 0.521
+            }
+          }
+        },
+        {
+          "name": "Karamay Guhai Airport",
+          "iata": "KRY",
+          "icao": "ZWKM",
+          "placeCode": "CN-XJ",
+          "changes": {
+            "name": {
+              "old": "Karamay Airport",
+              "new": "Karamay Guhai Airport"
+            },
+            "alt": {
+              "old": 1096,
+              "new": 886
+            },
+            "position": {
+              "old": {
+                "lat": 45.466389,
+                "lon": 84.952499
+              },
+              "new": {
+                "lat": 45.465202,
+                "lon": 84.954407
+              },
+              "distance_km": 0.199
             }
           }
         },
@@ -682,6 +867,33 @@
                 "lon": 111.142647
               },
               "distance_km": 0.046
+            }
+          }
+        },
+        {
+          "name": "Mangshi Airport",
+          "iata": "LUM",
+          "icao": "ZPMS",
+          "placeCode": "CN-YN",
+          "changes": {
+            "icao": {
+              "old": "ZPLX",
+              "new": "ZPMS"
+            },
+            "alt": {
+              "old": 2869,
+              "new": 2860
+            },
+            "position": {
+              "old": {
+                "lat": 24.405279,
+                "lon": 98.531898
+              },
+              "new": {
+                "lat": 24.403313,
+                "lon": 98.534088
+              },
+              "distance_km": 0.311
             }
           }
         },
@@ -844,6 +1056,33 @@
           }
         },
         {
+          "name": "Turpan Jiaohe Airport",
+          "iata": "TLQ",
+          "icao": "ZWTL",
+          "placeCode": "CN-XJ",
+          "changes": {
+            "icao": {
+              "old": "ZWTP",
+              "new": "ZWTL"
+            },
+            "alt": {
+              "old": 916,
+              "new": 919
+            },
+            "position": {
+              "old": {
+                "lat": 43.030754,
+                "lon": 89.102272
+              },
+              "new": {
+                "lat": 43.030842,
+                "lon": 89.102295
+              },
+              "distance_km": 0.01
+            }
+          }
+        },
+        {
           "name": "Tangshan Sannuhe Airport",
           "iata": "TVS",
           "icao": "ZLDH",
@@ -917,6 +1156,29 @@
                 "lon": 122.229965
               },
               "distance_km": 0.56
+            }
+          }
+        },
+        {
+          "name": "Wenshan Yanshan Airport",
+          "iata": "WNH",
+          "icao": "ZPWS",
+          "placeCode": "CN-YN",
+          "changes": {
+            "name": {
+              "old": "Wenshan Puzhehei Airport",
+              "new": "Wenshan Yanshan Airport"
+            },
+            "position": {
+              "old": {
+                "lat": 23.562069,
+                "lon": 104.326866
+              },
+              "new": {
+                "lat": 23.562006,
+                "lon": 104.326828
+              },
+              "distance_km": 0.008
             }
           }
         },
@@ -1046,7 +1308,7 @@
       ],
       "added_count": 0,
       "removed_count": 0,
-      "changed_count": 36
+      "changed_count": 46
     },
     "EG": {
       "country_name": "Egypt",
@@ -1179,25 +1441,464 @@
       "removed_airports": [],
       "changed_airports": [
         {
+          "name": "Bau-Bau Betoambari Airport",
+          "iata": "BUW",
+          "icao": "WAWB",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WAAB",
+              "new": "WAWB"
+            },
+            "alt": {
+              "old": 164,
+              "new": 103
+            },
+            "position": {
+              "old": {
+                "lat": -5.48687,
+                "lon": 122.569
+              },
+              "new": {
+                "lat": -5.487059,
+                "lon": 122.568954
+              },
+              "distance_km": 0.022
+            }
+          }
+        },
+        {
+          "name": "Enarotali Airport",
+          "iata": "EWI",
+          "icao": "WAYE",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WABT",
+              "new": "WAYE"
+            }
+          }
+        },
+        {
+          "name": "Fakfak Siboru Airport",
+          "iata": "FKQ",
+          "icao": "WASF",
+          "placeCode": "ID",
+          "changes": {
+            "name": {
+              "old": "Fakfak Torea Airport",
+              "new": "Fakfak Siboru Airport"
+            },
+            "alt": {
+              "old": 462,
+              "new": 444
+            },
+            "position": {
+              "old": {
+                "lat": -2.92019,
+                "lon": 132.266998
+              },
+              "new": {
+                "lat": -2.932904,
+                "lon": 132.088028
+              },
+              "distance_km": 19.925
+            }
+          }
+        },
+        {
+          "name": "Illaga Airport",
+          "iata": "ILA",
+          "icao": "WAYL",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WABL",
+              "new": "WAYL"
+            }
+          }
+        },
+        {
+          "name": "Kao Kuabang Airport",
+          "iata": "KAZ",
+          "icao": "WAEK",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WAMK",
+              "new": "WAEK"
+            }
+          }
+        },
+        {
+          "name": "Kebar Airport",
+          "iata": "KEQ",
+          "icao": "WAUK",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WASE",
+              "new": "WAUK"
+            }
+          }
+        },
+        {
+          "name": "Karimunjawa Dewadaru Airport",
+          "iata": "KWB",
+          "icao": "WAHU",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WARU",
+              "new": "WAHU"
+            }
+          }
+        },
+        {
+          "name": "Labuha Oesman Sadik Airport",
+          "iata": "LAH",
+          "icao": "WAEL",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WAPH",
+              "new": "WAEL"
+            }
+          }
+        },
+        {
+          "name": "Mulia Airport",
+          "iata": "LII",
+          "icao": "WAVA",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WABQ",
+              "new": "WAVA"
+            }
+          }
+        },
+        {
+          "name": "Malinau Kolonel RA Bessing Airport",
+          "iata": "LNU",
+          "icao": "WAQM",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WALM",
+              "new": "WAQM"
+            }
+          }
+        },
+        {
+          "name": "Lhokseumawe Malikus Saleh Airport",
+          "iata": "LSW",
+          "icao": "WIMA",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WITM",
+              "new": "WIMA"
+            }
+          }
+        },
+        {
+          "name": "Mukomuko Airport",
+          "iata": "MPC",
+          "icao": "WIGM",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WIPU",
+              "new": "WIGM"
+            }
+          }
+        },
+        {
+          "name": "Matak Tarempa Airport",
+          "iata": "MWK",
+          "icao": "WIDM",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WIOM",
+              "new": "WIDM"
+            }
+          }
+        },
+        {
+          "name": "Namlea Namniwel Airport",
+          "iata": "NAM",
+          "icao": "WAPN",
+          "placeCode": "ID",
+          "changes": {
+            "name": {
+              "old": "Namlea Airport",
+              "new": "Namlea Namniwel Airport"
+            },
+            "icao": {
+              "old": "WAPR",
+              "new": "WAPN"
+            },
+            "alt": {
+              "old": 78,
+              "new": 45
+            },
+            "position": {
+              "old": {
+                "lat": -3.236448,
+                "lon": 127.10006
+              },
+              "new": {
+                "lat": -3.143705,
+                "lon": 126.978264
+              },
+              "distance_km": 17.006
+            }
+          }
+        },
+        {
+          "name": "Nabire Douw Aturure Airport",
+          "iata": "NBX",
+          "icao": "WABI",
+          "placeCode": "ID",
+          "changes": {
+            "name": {
+              "old": "Nabire Airport",
+              "new": "Nabire Douw Aturure Airport"
+            },
+            "alt": {
+              "old": 20,
+              "new": 67
+            },
+            "position": {
+              "old": {
+                "lat": -3.36818,
+                "lon": 135.496399
+              },
+              "new": {
+                "lat": -3.39984,
+                "lon": 135.393494
+              },
+              "distance_km": 11.953
+            }
+          }
+        },
+        {
+          "name": "Bintuni Stenkol Airport",
+          "iata": "NTI",
+          "icao": "WAUB",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WASB",
+              "new": "WAUB"
+            }
+          }
+        },
+        {
+          "name": "Ranai Airport",
+          "iata": "NTX",
+          "icao": "WIDO",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WION",
+              "new": "WIDO"
+            }
+          }
+        },
+        {
+          "name": "Ampana Tanjung Api Airport",
+          "iata": "OJU",
+          "icao": "WAFU",
+          "placeCode": "ID",
+          "changes": {
+            "alt": {
+              "old": 108,
+              "new": 102
+            },
+            "position": {
+              "old": {
+                "lat": -0.864846,
+                "lon": 121.627632
+              },
+              "new": {
+                "lat": -0.862664,
+                "lon": 121.623909
+              },
+              "distance_km": 0.48
+            }
+          }
+        },
+        {
+          "name": "Oksibil Airport",
+          "iata": "OKL",
+          "icao": "WAJO",
+          "placeCode": "ID",
+          "changes": {
+            "position": {
+              "old": {
+                "lat": -4.833,
+                "lon": 140.600006
+              },
+              "new": {
+                "lat": -4.907682,
+                "lon": 140.629059
+              },
+              "distance_km": 8.906
+            }
+          }
+        },
+        {
+          "name": "Pondok Cabe Airport",
+          "iata": "PCB",
+          "icao": "WIHP",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WIIP",
+              "new": "WIHP"
+            }
+          }
+        },
+        {
+          "name": "Buli Airport",
+          "iata": "PGQ",
+          "icao": "WAEM",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WAME",
+              "new": "WAEM"
+            }
+          }
+        },
+        {
+          "name": "Palu Mutiara Airport",
+          "iata": "PLW",
+          "icao": "WAFF",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WAML",
+              "new": "WAFF"
+            }
+          }
+        },
+        {
           "name": "Pasir Pangarayan Airport",
           "iata": "PPR",
-          "icao": "WIDE",
+          "icao": "WIBG",
           "placeCode": "ID",
           "changes": {
             "name": {
               "old": "Pasir Pangaraan Airport",
               "new": "Pasir Pangarayan Airport"
-            },
+            }
+          }
+        },
+        {
+          "name": "Dabo Airport",
+          "iata": "SIQ",
+          "icao": "WIDS",
+          "placeCode": "ID",
+          "changes": {
             "icao": {
-              "old": "WIBG",
-              "new": "WIDE"
+              "old": "WIKS",
+              "new": "WIDS"
+            }
+          }
+        },
+        {
+          "name": "Sampit Airport",
+          "iata": "SMQ",
+          "icao": "WAGS",
+          "placeCode": "ID",
+          "changes": {
+            "icao": {
+              "old": "WAOS",
+              "new": "WAGS"
             }
           }
         }
       ],
       "added_count": 0,
       "removed_count": 0,
-      "changed_count": 1
+      "changed_count": 25
+    },
+    "IN": {
+      "country_name": "India",
+      "iso_code": "IN",
+      "fr24_count": 147,
+      "skycards_count": 147,
+      "difference": 0,
+      "added_airports": [],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Aizawl Lengpui Airport",
+          "iata": "AJL",
+          "icao": "VELP",
+          "placeCode": "IN",
+          "changes": {
+            "alt": {
+              "old": 1001,
+              "new": 1479
+            },
+            "position": {
+              "old": {
+                "lat": 23.838442,
+                "lon": 92.620361
+              },
+              "new": {
+                "lat": 23.83832,
+                "lon": 92.620201
+              },
+              "distance_km": 0.021
+            }
+          }
+        },
+        {
+          "name": "Diu Airport",
+          "iata": "DIU",
+          "icao": "VADU",
+          "placeCode": "IN",
+          "changes": {
+            "icao": {
+              "old": "VA1P",
+              "new": "VADU"
+            }
+          }
+        },
+        {
+          "name": "Khajuraho Airport",
+          "iata": "HJR",
+          "icao": "VEKO",
+          "placeCode": "IN",
+          "changes": {
+            "icao": {
+              "old": "VAKJ",
+              "new": "VEKO"
+            }
+          }
+        },
+        {
+          "name": "Nanded Airport",
+          "iata": "NDC",
+          "icao": "VOND",
+          "placeCode": "IN",
+          "changes": {
+            "icao": {
+              "old": "VAND",
+              "new": "VOND"
+            }
+          }
+        }
+      ],
+      "added_count": 0,
+      "removed_count": 0,
+      "changed_count": 4
     },
     "KE": {
       "country_name": "Kenya",
