@@ -1,7 +1,7 @@
 {
   "summary": {
     "total_countries_with_differences": 38,
-    "total_added_airports": 10,
+    "total_added_airports": 9,
     "total_removed_airports": 9,
     "total_changed_airports": 127
   },
@@ -2599,17 +2599,10 @@
     "NG": {
       "country_name": "Nigeria",
       "iso_code": "NG",
-      "fr24_count": 27,
+      "fr24_count": 26,
       "skycards_count": 26,
-      "difference": 1,
-      "added_airports": [
-        {
-          "name": "Port Harcourt City Airport",
-          "iata": "PHG",
-          "icao": "",
-          "placeCode": "NG"
-        }
-      ],
+      "difference": 0,
+      "added_airports": [],
       "removed_airports": [],
       "changed_airports": [
         {
@@ -2636,7 +2629,7 @@
           }
         }
       ],
-      "added_count": 1,
+      "added_count": 0,
       "removed_count": 0,
       "changed_count": 1
     },
