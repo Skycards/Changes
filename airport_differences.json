@@ -1,6 +1,6 @@
 {
   "summary": {
-    "total_countries_with_differences": 38,
+    "total_countries_with_differences": 39,
     "total_added_airports": 9,
     "total_removed_airports": 9,
     "total_changed_airports": 127
@@ -3199,6 +3199,26 @@
       "removed_count": 0,
       "changed_count": 3
     },
+    "UG": {
+      "country_name": "Uganda",
+      "iso_code": "UG",
+      "fr24_count": 11,
+      "skycards_count": 10,
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Kajjansi Airport",
+          "iata": "KJJ",
+          "icao": "HUKJ",
+          "placeCode": "UG"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 1,
+      "removed_count": 0,
+      "changed_count": 0
+    },
     "US": {
       "country_name": "United States",
       "iso_code": "US",
@@ -3315,20 +3335,14 @@
     "ZA": {
       "country_name": "South Africa",
       "iso_code": "ZA",
-      "fr24_count": 54,
+      "fr24_count": 53,
       "skycards_count": 51,
-      "difference": 3,
+      "difference": 2,
       "added_airports": [
         {
           "name": "Sabi Sabi Airport",
           "iata": "GSS",
           "icao": "FASE",
-          "placeCode": "ZA"
-        },
-        {
-          "name": "Kajjansi Airport",
-          "iata": "KJJ",
-          "icao": "HUKJ",
           "placeCode": "ZA"
         },
         {
@@ -3340,7 +3354,7 @@
       ],
       "removed_airports": [],
       "changed_airports": [],
-      "added_count": 3,
+      "added_count": 2,
       "removed_count": 0,
       "changed_count": 0
     },
