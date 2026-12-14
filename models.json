@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796887978909,
+  "updatedAt": 1797250010198,
   "rows": [
     {
       "id": "A1",
@@ -62175,6 +62175,23 @@
       ],
       "markers": [
         "PETR"
+      ]
+    },
+    {
+      "id": "TREE",
+      "name": "Christmas Tree Formation",
+      "description": "The Christmas Tree Formation is a Swedish Air Force holiday flypast tradition, arranging aircraft in a tree-like pattern while combining public outreach with formation flying practice and seasonal national visibility.",
+      "rareness": 1400,
+      "xp": 8000,
+      "cardCategory": "ultra",
+      "fallbackImage": "SGCD",
+      "fallbackMarker": "SGCD",
+      "imageOverride": "SGCD",
+      "images": [
+        "SGCD"
+      ],
+      "markers": [
+        "SGCD"
       ]
     },
     {
