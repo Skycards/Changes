@@ -1085,12 +1085,12 @@
         {
           "name": "Tangshan Sannuhe Airport",
           "iata": "TVS",
-          "icao": "ZLDH",
+          "icao": "ZBSN",
           "placeCode": "CN-HE",
           "changes": {
             "icao": {
               "old": "ZBTS",
-              "new": "ZLDH"
+              "new": "ZBSN"
             },
             "alt": {
               "old": 34,
