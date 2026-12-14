@@ -1,7 +1,7 @@
 {
   "summary": {
-    "total_countries_with_differences": 43,
-    "total_added_airports": 22,
+    "total_countries_with_differences": 44,
+    "total_added_airports": 23,
     "total_removed_airports": 9,
     "total_changed_airports": 127
   },
@@ -2213,6 +2213,26 @@
       "added_count": 0,
       "removed_count": 0,
       "changed_count": 4
+    },
+    "IS": {
+      "country_name": "Iceland",
+      "iso_code": "IS",
+      "fr24_count": 18,
+      "skycards_count": 17,
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Saudarkrokur Airport",
+          "iata": "SAK",
+          "icao": "BIKR",
+          "placeCode": "IS"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 1,
+      "removed_count": 0,
+      "changed_count": 0
     },
     "KE": {
       "country_name": "Kenya",
