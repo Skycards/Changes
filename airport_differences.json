@@ -1,7 +1,7 @@
 {
   "summary": {
-    "total_countries_with_differences": 42,
-    "total_added_airports": 21,
+    "total_countries_with_differences": 43,
+    "total_added_airports": 22,
     "total_removed_airports": 9,
     "total_changed_airports": 127
   },
@@ -2889,6 +2889,26 @@
       "added_count": 0,
       "removed_count": 0,
       "changed_count": 1
+    },
+    "SC": {
+      "country_name": "Seychelles",
+      "iso_code": "SC",
+      "fr24_count": 5,
+      "skycards_count": 4,
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Denis Island Airport",
+          "iata": "DEI",
+          "icao": "FSSD",
+          "placeCode": "SC"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 1,
+      "removed_count": 0,
+      "changed_count": 0
     },
     "SD": {
       "country_name": "Sudan",
