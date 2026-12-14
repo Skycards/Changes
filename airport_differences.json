@@ -1,7 +1,7 @@
 {
   "summary": {
-    "total_countries_with_differences": 39,
-    "total_added_airports": 9,
+    "total_countries_with_differences": 41,
+    "total_added_airports": 15,
     "total_removed_airports": 9,
     "total_changed_airports": 127
   },
@@ -16,21 +16,25 @@
       "removed_airports": [],
       "changed_airports": [
         {
-          "name": "Jessore Airport",
+          "name": "Jashore Airport",
           "iata": "JSR",
           "icao": "VGJR",
           "placeCode": "BD",
           "changes": {
+            "name": {
+              "old": "Jessore Airport",
+              "new": "Jashore Airport"
+            },
             "position": {
               "old": {
                 "lat": 23.1838,
                 "lon": 89.160828
               },
               "new": {
-                "lat": 23.188419,
-                "lon": 89.158844
+                "lat": 23.182878,
+                "lon": 89.161278
               },
-              "distance_km": 0.552
+              "distance_km": 0.112
             }
           }
         }
@@ -185,6 +189,64 @@
       "removed_airports": [],
       "changed_airports": [],
       "added_count": 3,
+      "removed_count": 0,
+      "changed_count": 0
+    },
+    "CD": {
+      "country_name": "Democratic Republic Of The Congo",
+      "iso_code": "CD",
+      "fr24_count": 34,
+      "skycards_count": 30,
+      "difference": 4,
+      "added_airports": [
+        {
+          "name": "Basankusu Airport",
+          "iata": "BSU",
+          "icao": "FZEN",
+          "placeCode": "CD"
+        },
+        {
+          "name": "Lisala Airport",
+          "iata": "LIQ",
+          "icao": "FZGA",
+          "placeCode": "CD"
+        },
+        {
+          "name": "Pweto Airport",
+          "iata": "PWO",
+          "icao": "FZQC",
+          "placeCode": "CD"
+        },
+        {
+          "name": "Tshikapa Airport",
+          "iata": "TSH",
+          "icao": "FZUK",
+          "placeCode": "CD"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 4,
+      "removed_count": 0,
+      "changed_count": 0
+    },
+    "CG": {
+      "country_name": "Congo",
+      "iso_code": "CG",
+      "fr24_count": 5,
+      "skycards_count": 4,
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Oyo Ollombo Airport",
+          "iata": "OLL",
+          "icao": "FCOD",
+          "placeCode": "CG"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 1,
       "removed_count": 0,
       "changed_count": 0
     },
@@ -690,11 +752,19 @@
           }
         },
         {
-          "name": "Ji'an Airport",
+          "name": "Ji'an Jinggangshan Airport",
           "iata": "JGS",
-          "icao": "ZSJA",
+          "icao": "ZSGS",
           "placeCode": "CN-JX",
           "changes": {
+            "name": {
+              "old": "Ji'an Airport",
+              "new": "Ji'an Jinggangshan Airport"
+            },
+            "icao": {
+              "old": "ZSJA",
+              "new": "ZSGS"
+            },
             "alt": {
               "old": 98,
               "new": 287
@@ -2599,10 +2669,17 @@
     "NG": {
       "country_name": "Nigeria",
       "iso_code": "NG",
-      "fr24_count": 26,
+      "fr24_count": 27,
       "skycards_count": 26,
-      "difference": 0,
-      "added_airports": [],
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Port Harcourt City Airport",
+          "iata": "PHG",
+          "icao": "DNPM",
+          "placeCode": "NG"
+        }
+      ],
       "removed_airports": [],
       "changed_airports": [
         {
@@ -2629,7 +2706,7 @@
           }
         }
       ],
-      "added_count": 0,
+      "added_count": 1,
       "removed_count": 0,
       "changed_count": 1
     },
@@ -3366,7 +3443,7 @@
       "difference": 1,
       "added_airports": [
         {
-          "name": "Bumi Airport",
+          "name": "Bumi Hills Airport",
           "iata": "BZH",
           "icao": "FVBM",
           "placeCode": "ZW"
