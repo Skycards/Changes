@@ -1,7 +1,7 @@
 {
   "summary": {
-    "total_countries_with_differences": 41,
-    "total_added_airports": 15,
+    "total_countries_with_differences": 42,
+    "total_added_airports": 21,
     "total_removed_airports": 9,
     "total_changed_airports": 127
   },
@@ -195,10 +195,16 @@
     "CD": {
       "country_name": "Democratic Republic Of The Congo",
       "iso_code": "CD",
-      "fr24_count": 34,
+      "fr24_count": 37,
       "skycards_count": 30,
-      "difference": 4,
+      "difference": 7,
       "added_airports": [
+        {
+          "name": "Moba Airport",
+          "iata": "BDV",
+          "icao": "FZRB",
+          "placeCode": "CD"
+        },
         {
           "name": "Basankusu Airport",
           "iata": "BSU",
@@ -206,9 +212,21 @@
           "placeCode": "CD"
         },
         {
+          "name": "Kabalo Airport",
+          "iata": "KBO",
+          "icao": "FZRM",
+          "placeCode": "CD"
+        },
+        {
           "name": "Lisala Airport",
           "iata": "LIQ",
           "icao": "FZGA",
+          "placeCode": "CD"
+        },
+        {
+          "name": "Lodja Airport",
+          "iata": "LJA",
+          "icao": "FZVA",
           "placeCode": "CD"
         },
         {
@@ -226,7 +244,7 @@
       ],
       "removed_airports": [],
       "changed_airports": [],
-      "added_count": 4,
+      "added_count": 7,
       "removed_count": 0,
       "changed_count": 0
     },
@@ -1564,10 +1582,22 @@
     "GN": {
       "country_name": "Guinea",
       "iso_code": "GN",
-      "fr24_count": 2,
+      "fr24_count": 4,
       "skycards_count": 1,
-      "difference": 1,
+      "difference": 3,
       "added_airports": [
+        {
+          "name": "Boke Airport",
+          "iata": "BKJ",
+          "icao": "GUOK",
+          "placeCode": "GN"
+        },
+        {
+          "name": "Siguiri Airport",
+          "iata": "GII",
+          "icao": "GUSI",
+          "placeCode": "GN"
+        },
         {
           "name": "Nzerekore Airport",
           "iata": "NZE",
@@ -1577,7 +1607,7 @@
       ],
       "removed_airports": [],
       "changed_airports": [],
-      "added_count": 1,
+      "added_count": 3,
       "removed_count": 0,
       "changed_count": 0
     },
@@ -3432,6 +3462,26 @@
       "removed_airports": [],
       "changed_airports": [],
       "added_count": 2,
+      "removed_count": 0,
+      "changed_count": 0
+    },
+    "ZM": {
+      "country_name": "Zambia",
+      "iso_code": "ZM",
+      "fr24_count": 12,
+      "skycards_count": 11,
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Lukulu Airport",
+          "iata": "LXU",
+          "icao": "FLLK",
+          "placeCode": "ZM"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 1,
       "removed_count": 0,
       "changed_count": 0
     },
