@@ -1,9 +1,9 @@
 {
   "summary": {
     "total_countries_with_differences": 44,
-    "total_added_airports": 23,
+    "total_added_airports": 25,
     "total_removed_airports": 9,
-    "total_changed_airports": 127
+    "total_changed_airports": 130
   },
   "countries": {
     "BD": {
@@ -2229,10 +2229,80 @@
         }
       ],
       "removed_airports": [],
-      "changed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Bildudalur Airport",
+          "iata": "BIU",
+          "icao": "BIBD",
+          "placeCode": "IS",
+          "changes": {
+            "alt": {
+              "old": 18,
+              "new": 25
+            },
+            "position": {
+              "old": {
+                "lat": 65.641388,
+                "lon": -23.54611
+              },
+              "new": {
+                "lat": 65.641373,
+                "lon": -23.546329
+              },
+              "distance_km": 0.01
+            }
+          }
+        },
+        {
+          "name": "Grimsey Airport",
+          "iata": "GRY",
+          "icao": "BIGR",
+          "placeCode": "IS",
+          "changes": {
+            "alt": {
+              "old": 81,
+              "new": 151
+            },
+            "position": {
+              "old": {
+                "lat": 66.54583,
+                "lon": -18.016666
+              },
+              "new": {
+                "lat": 66.54628,
+                "lon": -18.017338
+              },
+              "distance_km": 0.058
+            }
+          }
+        },
+        {
+          "name": "Siglufjordur Airport",
+          "iata": "SIJ",
+          "icao": "BISI",
+          "placeCode": "IS",
+          "changes": {
+            "alt": {
+              "old": 10,
+              "new": 5
+            },
+            "position": {
+              "old": {
+                "lat": 66.133331,
+                "lon": -18.916599
+              },
+              "new": {
+                "lat": 66.13707,
+                "lon": -18.909742
+              },
+              "distance_km": 0.518
+            }
+          }
+        }
+      ],
       "added_count": 1,
       "removed_count": 0,
-      "changed_count": 0
+      "changed_count": 3
     },
     "KE": {
       "country_name": "Kenya",
@@ -3369,10 +3439,25 @@
     "US": {
       "country_name": "United States",
       "iso_code": "US",
-      "fr24_count": 1778,
+      "fr24_count": 1780,
       "skycards_count": 1779,
-      "difference": -1,
-      "added_airports": [],
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Batesville Airport",
+          "iata": "HLB",
+          "icao": "KHLB",
+          "placeCode": "US-IN",
+          "lid": "HLB"
+        },
+        {
+          "name": "Lordsburg Municipal Airport",
+          "iata": "LSB",
+          "icao": "KLSB",
+          "placeCode": "US-NM",
+          "lid": "LSB"
+        }
+      ],
       "removed_airports": [
         {
           "name": "Annette Island Airport",
@@ -3407,7 +3492,7 @@
           }
         }
       ],
-      "added_count": 0,
+      "added_count": 2,
       "removed_count": 1,
       "changed_count": 1,
       "states": {
@@ -3427,6 +3512,42 @@
           ],
           "added_count": 0,
           "removed_count": 1
+        },
+        "IN": {
+          "state_name": "Indiana",
+          "fr24_count": 40,
+          "skycards_count": 39,
+          "difference": 1,
+          "added_airports": [
+            {
+              "name": "Batesville Airport",
+              "iata": "HLB",
+              "icao": "KHLB",
+              "placeCode": "US-IN",
+              "lid": "HLB"
+            }
+          ],
+          "removed_airports": [],
+          "added_count": 1,
+          "removed_count": 0
+        },
+        "NM": {
+          "state_name": "New Mexico",
+          "fr24_count": 27,
+          "skycards_count": 26,
+          "difference": 1,
+          "added_airports": [
+            {
+              "name": "Lordsburg Municipal Airport",
+              "iata": "LSB",
+              "icao": "KLSB",
+              "placeCode": "US-NM",
+              "lid": "LSB"
+            }
+          ],
+          "removed_airports": [],
+          "added_count": 1,
+          "removed_count": 0
         }
       }
     },
