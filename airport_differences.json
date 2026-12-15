@@ -1,7 +1,7 @@
 {
   "summary": {
-    "total_countries_with_differences": 51,
-    "total_added_airports": 45,
+    "total_countries_with_differences": 53,
+    "total_added_airports": 48,
     "total_removed_airports": 9,
     "total_changed_airports": 133
   },
@@ -2712,6 +2712,46 @@
       "removed_count": 0,
       "changed_count": 1
     },
+    "LR": {
+      "country_name": "Liberia",
+      "iso_code": "LR",
+      "fr24_count": 2,
+      "skycards_count": 1,
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Monrovia Spriggs Payne Airport",
+          "iata": "MLW",
+          "icao": "GLMR",
+          "placeCode": "LR"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 1,
+      "removed_count": 0,
+      "changed_count": 0
+    },
+    "MG": {
+      "country_name": "Madagascar",
+      "iso_code": "MG",
+      "fr24_count": 15,
+      "skycards_count": 14,
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Antsirabe Airport",
+          "iata": "ATJ",
+          "icao": "FMME",
+          "placeCode": "MG"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 1,
+      "removed_count": 0,
+      "changed_count": 0
+    },
     "MM": {
       "country_name": "Burma Myanmar",
       "iso_code": "MM",
@@ -3008,10 +3048,16 @@
     "NG": {
       "country_name": "Nigeria",
       "iso_code": "NG",
-      "fr24_count": 27,
+      "fr24_count": 28,
       "skycards_count": 26,
-      "difference": 1,
+      "difference": 2,
       "added_airports": [
+        {
+          "name": "Umueri Chinua Achebe International Airport",
+          "iata": "CHE",
+          "icao": "DNAN",
+          "placeCode": "NG"
+        },
         {
           "name": "Port Harcourt City Airport",
           "iata": "PHG",
@@ -3045,7 +3091,7 @@
           }
         }
       ],
-      "added_count": 1,
+      "added_count": 2,
       "removed_count": 0,
       "changed_count": 1
     },
