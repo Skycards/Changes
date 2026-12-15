@@ -1,7 +1,7 @@
 {
   "summary": {
     "total_countries_with_differences": 55,
-    "total_added_airports": 56,
+    "total_added_airports": 59,
     "total_removed_airports": 9,
     "total_changed_airports": 133
   },
@@ -151,15 +151,27 @@
     "BR": {
       "country_name": "Brazil",
       "iso_code": "BR",
-      "fr24_count": 295,
+      "fr24_count": 297,
       "skycards_count": 295,
-      "difference": 0,
+      "difference": 2,
       "added_airports": [
+        {
+          "name": "Canavieiras Airport",
+          "iata": "CNV",
+          "icao": "SNED",
+          "placeCode": "BR-BA"
+        },
         {
           "name": "Fonte Boa Airport",
           "iata": "FBA",
           "icao": "SWOB",
           "placeCode": "BR-AM"
+        },
+        {
+          "name": "Sao Felix do Xingu Airport",
+          "iata": "SXX",
+          "icao": "SNFX",
+          "placeCode": "BR-PA"
         }
       ],
       "removed_airports": [
@@ -196,7 +208,7 @@
           }
         }
       ],
-      "added_count": 1,
+      "added_count": 3,
       "removed_count": 1,
       "changed_count": 2,
       "states": {
@@ -211,6 +223,23 @@
               "iata": "FBA",
               "icao": "SWOB",
               "placeCode": "BR-AM"
+            }
+          ],
+          "removed_airports": [],
+          "added_count": 1,
+          "removed_count": 0
+        },
+        "BA": {
+          "state_name": "Bahia",
+          "fr24_count": 24,
+          "skycards_count": 23,
+          "difference": 1,
+          "added_airports": [
+            {
+              "name": "Canavieiras Airport",
+              "iata": "CNV",
+              "icao": "SNED",
+              "placeCode": "BR-BA"
             }
           ],
           "removed_airports": [],
@@ -233,6 +262,23 @@
           ],
           "added_count": 0,
           "removed_count": 1
+        },
+        "PA": {
+          "state_name": "Pará",
+          "fr24_count": 25,
+          "skycards_count": 24,
+          "difference": 1,
+          "added_airports": [
+            {
+              "name": "Sao Felix do Xingu Airport",
+              "iata": "SXX",
+              "icao": "SNFX",
+              "placeCode": "BR-PA"
+            }
+          ],
+          "removed_airports": [],
+          "added_count": 1,
+          "removed_count": 0
         }
       }
     },
@@ -2844,10 +2890,17 @@
     "MM": {
       "country_name": "Burma Myanmar",
       "iso_code": "MM",
-      "fr24_count": 29,
+      "fr24_count": 30,
       "skycards_count": 29,
-      "difference": 0,
-      "added_airports": [],
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Pathein Airport",
+          "iata": "BSX",
+          "icao": "VYPN",
+          "placeCode": "MM"
+        }
+      ],
       "removed_airports": [],
       "changed_airports": [
         {
@@ -2874,7 +2927,7 @@
           }
         }
       ],
-      "added_count": 0,
+      "added_count": 1,
       "removed_count": 0,
       "changed_count": 1
     },
