@@ -1,9 +1,9 @@
 {
   "summary": {
-    "total_countries_with_differences": 55,
-    "total_added_airports": 59,
+    "total_countries_with_differences": 56,
+    "total_added_airports": 61,
     "total_removed_airports": 9,
-    "total_changed_airports": 133
+    "total_changed_airports": 134
   },
   "countries": {
     "AZ": {
@@ -1924,6 +1924,56 @@
       "added_count": 3,
       "removed_count": 0,
       "changed_count": 0
+    },
+    "GY": {
+      "country_name": "Guyana",
+      "iso_code": "GY",
+      "fr24_count": 15,
+      "skycards_count": 13,
+      "difference": 2,
+      "added_airports": [
+        {
+          "name": "Monkey Mountain Airport",
+          "iata": "MYM",
+          "icao": "SYMM",
+          "placeCode": "GY"
+        },
+        {
+          "name": "Paruima Airport",
+          "iata": "PRR",
+          "icao": "SYPR",
+          "placeCode": "GY"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Kaieteur Falls Airport",
+          "iata": "KIA",
+          "icao": "PKSA",
+          "placeCode": "GY",
+          "changes": {
+            "alt": {
+              "old": -1,
+              "new": 1519
+            },
+            "position": {
+              "old": {
+                "lat": 5.172755,
+                "lon": -59.491482
+              },
+              "new": {
+                "lat": 5.175919,
+                "lon": -59.491905
+              },
+              "distance_km": 0.355
+            }
+          }
+        }
+      ],
+      "added_count": 2,
+      "removed_count": 0,
+      "changed_count": 1
     },
     "ID": {
       "country_name": "Indonesia",
