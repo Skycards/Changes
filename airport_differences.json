@@ -1,7 +1,7 @@
 {
   "summary": {
-    "total_countries_with_differences": 44,
-    "total_added_airports": 25,
+    "total_countries_with_differences": 48,
+    "total_added_airports": 34,
     "total_removed_airports": 9,
     "total_changed_airports": 130
   },
@@ -83,6 +83,26 @@
       "added_count": 0,
       "removed_count": 0,
       "changed_count": 1
+    },
+    "BJ": {
+      "country_name": "Benin",
+      "iso_code": "BJ",
+      "fr24_count": 2,
+      "skycards_count": 1,
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Parakou Airport",
+          "iata": "PKO",
+          "icao": "DBBP",
+          "placeCode": "BJ"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 1,
+      "removed_count": 0,
+      "changed_count": 0
     },
     "BR": {
       "country_name": "Brazil",
@@ -191,6 +211,68 @@
       "added_count": 3,
       "removed_count": 0,
       "changed_count": 0
+    },
+    "CA": {
+      "country_name": "Canada",
+      "iso_code": "CA",
+      "fr24_count": 364,
+      "skycards_count": 362,
+      "difference": 2,
+      "added_airports": [
+        {
+          "name": "Faro Airport",
+          "iata": "ZFA",
+          "icao": "CZFA",
+          "placeCode": "CA-YT"
+        },
+        {
+          "name": "Pinehouse Lake Airport",
+          "iata": "ZPO",
+          "icao": "CZPO",
+          "placeCode": "CA-SK"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 2,
+      "removed_count": 0,
+      "changed_count": 0,
+      "states": {
+        "SK": {
+          "state_name": "Saskatchewan",
+          "fr24_count": 21,
+          "skycards_count": 20,
+          "difference": 1,
+          "added_airports": [
+            {
+              "name": "Pinehouse Lake Airport",
+              "iata": "ZPO",
+              "icao": "CZPO",
+              "placeCode": "CA-SK"
+            }
+          ],
+          "removed_airports": [],
+          "added_count": 1,
+          "removed_count": 0
+        },
+        "YT": {
+          "state_name": "Yukon",
+          "fr24_count": 6,
+          "skycards_count": 5,
+          "difference": 1,
+          "added_airports": [
+            {
+              "name": "Faro Airport",
+              "iata": "ZFA",
+              "icao": "CZFA",
+              "placeCode": "CA-YT"
+            }
+          ],
+          "removed_airports": [],
+          "added_count": 1,
+          "removed_count": 0
+        }
+      }
     },
     "CD": {
       "country_name": "Democratic Republic Of The Congo",
@@ -3336,10 +3418,17 @@
     "TZ": {
       "country_name": "Tanzania",
       "iso_code": "TZ",
-      "fr24_count": 24,
+      "fr24_count": 25,
       "skycards_count": 24,
-      "difference": 0,
-      "added_airports": [],
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Nachingwea Airport",
+          "iata": "NCH",
+          "icao": "HTNA",
+          "placeCode": "TZ"
+        }
+      ],
       "removed_airports": [],
       "changed_airports": [
         {
@@ -3412,7 +3501,7 @@
           }
         }
       ],
-      "added_count": 0,
+      "added_count": 1,
       "removed_count": 0,
       "changed_count": 3
     },
@@ -3439,10 +3528,17 @@
     "US": {
       "country_name": "United States",
       "iso_code": "US",
-      "fr24_count": 1780,
+      "fr24_count": 1782,
       "skycards_count": 1779,
-      "difference": 1,
+      "difference": 3,
       "added_airports": [
+        {
+          "name": "Butler Memorial Airport",
+          "iata": "BUM",
+          "icao": "KBUM",
+          "placeCode": "US-MO",
+          "lid": "BUM"
+        },
         {
           "name": "Batesville Airport",
           "iata": "HLB",
@@ -3456,6 +3552,13 @@
           "icao": "KLSB",
           "placeCode": "US-NM",
           "lid": "LSB"
+        },
+        {
+          "name": "Twentynine Palms Airport",
+          "iata": "TNP",
+          "icao": "KTNP",
+          "placeCode": "US-CA",
+          "lid": "TNP"
         }
       ],
       "removed_airports": [
@@ -3492,7 +3595,7 @@
           }
         }
       ],
-      "added_count": 2,
+      "added_count": 4,
       "removed_count": 1,
       "changed_count": 1,
       "states": {
@@ -3513,6 +3616,24 @@
           "added_count": 0,
           "removed_count": 1
         },
+        "CA": {
+          "state_name": "California",
+          "fr24_count": 127,
+          "skycards_count": 126,
+          "difference": 1,
+          "added_airports": [
+            {
+              "name": "Twentynine Palms Airport",
+              "iata": "TNP",
+              "icao": "KTNP",
+              "placeCode": "US-CA",
+              "lid": "TNP"
+            }
+          ],
+          "removed_airports": [],
+          "added_count": 1,
+          "removed_count": 0
+        },
         "IN": {
           "state_name": "Indiana",
           "fr24_count": 40,
@@ -3525,6 +3646,24 @@
               "icao": "KHLB",
               "placeCode": "US-IN",
               "lid": "HLB"
+            }
+          ],
+          "removed_airports": [],
+          "added_count": 1,
+          "removed_count": 0
+        },
+        "MO": {
+          "state_name": "Missouri",
+          "fr24_count": 31,
+          "skycards_count": 30,
+          "difference": 1,
+          "added_airports": [
+            {
+              "name": "Butler Memorial Airport",
+              "iata": "BUM",
+              "icao": "KBUM",
+              "placeCode": "US-MO",
+              "lid": "BUM"
             }
           ],
           "removed_airports": [],
@@ -3599,6 +3738,52 @@
       "added_count": 0,
       "removed_count": 0,
       "changed_count": 2
+    },
+    "VU": {
+      "country_name": "Vanuatu",
+      "iso_code": "VU",
+      "fr24_count": 17,
+      "skycards_count": 15,
+      "difference": 2,
+      "added_airports": [
+        {
+          "name": "Aneityum Airport",
+          "iata": "AUY",
+          "icao": "NVVA",
+          "placeCode": "VU"
+        },
+        {
+          "name": "Aniwa Airport",
+          "iata": "AWD",
+          "icao": "NVVB",
+          "placeCode": "VU"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 2,
+      "removed_count": 0,
+      "changed_count": 0
+    },
+    "WS": {
+      "country_name": "Samoa",
+      "iso_code": "WS",
+      "fr24_count": 3,
+      "skycards_count": 2,
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Maota Airport",
+          "iata": "MXS",
+          "icao": "NSMA",
+          "placeCode": "WS"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 1,
+      "removed_count": 0,
+      "changed_count": 0
     },
     "ZA": {
       "country_name": "South Africa",
