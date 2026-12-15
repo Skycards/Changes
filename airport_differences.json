@@ -1,11 +1,55 @@
 {
   "summary": {
-    "total_countries_with_differences": 48,
-    "total_added_airports": 37,
+    "total_countries_with_differences": 51,
+    "total_added_airports": 44,
     "total_removed_airports": 9,
-    "total_changed_airports": 132
+    "total_changed_airports": 133
   },
   "countries": {
+    "AZ": {
+      "country_name": "Azerbaijan",
+      "iso_code": "AZ",
+      "fr24_count": 9,
+      "skycards_count": 8,
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Baku Zabrat Airport",
+          "iata": "ZXT",
+          "icao": "UBTT",
+          "placeCode": "AZ"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Baku Heydar Aliyev International Airport",
+          "iata": "GYD",
+          "icao": "UBBB",
+          "placeCode": "AZ",
+          "changes": {
+            "alt": {
+              "old": 10,
+              "new": -14
+            },
+            "position": {
+              "old": {
+                "lat": 40.467499,
+                "lon": 50.046661
+              },
+              "new": {
+                "lat": 40.469048,
+                "lon": 50.044491
+              },
+              "distance_km": 0.252
+            }
+          }
+        }
+      ],
+      "added_count": 1,
+      "removed_count": 0,
+      "changed_count": 1
+    },
     "BD": {
       "country_name": "Bangladesh",
       "iso_code": "BD",
@@ -240,10 +284,22 @@
     "CA": {
       "country_name": "Canada",
       "iso_code": "CA",
-      "fr24_count": 364,
+      "fr24_count": 366,
       "skycards_count": 362,
-      "difference": 2,
+      "difference": 4,
       "added_airports": [
+        {
+          "name": "Kincardine Municipal Airport",
+          "iata": "YKD",
+          "icao": "CYKM",
+          "placeCode": "CA-ON"
+        },
+        {
+          "name": "Manitouwadge Airport",
+          "iata": "YMG",
+          "icao": "CYMG",
+          "placeCode": "CA-ON"
+        },
         {
           "name": "Faro Airport",
           "iata": "ZFA",
@@ -259,10 +315,33 @@
       ],
       "removed_airports": [],
       "changed_airports": [],
-      "added_count": 2,
+      "added_count": 4,
       "removed_count": 0,
       "changed_count": 0,
       "states": {
+        "ON": {
+          "state_name": "Ontario",
+          "fr24_count": 79,
+          "skycards_count": 77,
+          "difference": 2,
+          "added_airports": [
+            {
+              "name": "Kincardine Municipal Airport",
+              "iata": "YKD",
+              "icao": "CYKM",
+              "placeCode": "CA-ON"
+            },
+            {
+              "name": "Manitouwadge Airport",
+              "iata": "YMG",
+              "icao": "CYMG",
+              "placeCode": "CA-ON"
+            }
+          ],
+          "removed_airports": [],
+          "added_count": 2,
+          "removed_count": 0
+        },
         "SK": {
           "state_name": "Saskatchewan",
           "fr24_count": 21,
@@ -1474,14 +1553,14 @@
           }
         },
         {
-          "name": "Zhongwei Shapotou Airport  Article Talk",
+          "name": "Zhongwei Shapotou Airport",
           "iata": "ZHY",
           "icao": "ZLZW",
           "placeCode": "CN-NX",
           "changes": {
             "name": {
               "old": "Zhongwei Airport",
-              "new": "Zhongwei Shapotou Airport  Article Talk"
+              "new": "Zhongwei Shapotou Airport"
             },
             "alt": {
               "old": 4050,
@@ -2110,14 +2189,14 @@
           }
         },
         {
-          "name": "Pasir Pangarayan Airport",
+          "name": "Pasir Pangarayan Tuanku Tambusai Airport",
           "iata": "PPR",
           "icao": "WIBG",
           "placeCode": "ID",
           "changes": {
             "name": {
               "old": "Pasir Pangaraan Airport",
-              "new": "Pasir Pangarayan Airport"
+              "new": "Pasir Pangarayan Tuanku Tambusai Airport"
             }
           }
         },
@@ -2423,6 +2502,26 @@
       "added_count": 1,
       "removed_count": 0,
       "changed_count": 3
+    },
+    "JP": {
+      "country_name": "Japan",
+      "iso_code": "JP",
+      "fr24_count": 90,
+      "skycards_count": 89,
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Sado Airport",
+          "iata": "SDS",
+          "icao": "RJSD",
+          "placeCode": "JP"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 1,
+      "removed_count": 0,
+      "changed_count": 0
     },
     "KE": {
       "country_name": "Kenya",
@@ -3313,6 +3412,26 @@
       "removed_count": 1,
       "changed_count": 0
     },
+    "TD": {
+      "country_name": "Chad",
+      "iso_code": "TD",
+      "fr24_count": 5,
+      "skycards_count": 4,
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Faya Largeau Airport",
+          "iata": "FYT",
+          "icao": "FTTY",
+          "placeCode": "TD"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 1,
+      "removed_count": 0,
+      "changed_count": 0
+    },
     "TG": {
       "country_name": "Togo",
       "iso_code": "TG",
@@ -3566,10 +3685,17 @@
     "US": {
       "country_name": "United States",
       "iso_code": "US",
-      "fr24_count": 1783,
+      "fr24_count": 1785,
       "skycards_count": 1779,
-      "difference": 4,
+      "difference": 6,
       "added_airports": [
+        {
+          "name": "Big Lake Airport",
+          "iata": "BGQ",
+          "icao": "PAGQ",
+          "placeCode": "US-AK",
+          "lid": "BGQ"
+        },
         {
           "name": "Butler Memorial Airport",
           "iata": "BUM",
@@ -3583,6 +3709,13 @@
           "icao": "KHLB",
           "placeCode": "US-IN",
           "lid": "HLB"
+        },
+        {
+          "name": "Akiachak Airport",
+          "iata": "KKI",
+          "icao": "PFZK",
+          "placeCode": "US-AK",
+          "lid": "Z13"
         },
         {
           "name": "Lordsburg Municipal Airport",
@@ -3640,16 +3773,31 @@
           }
         }
       ],
-      "added_count": 5,
+      "added_count": 7,
       "removed_count": 1,
       "changed_count": 1,
       "states": {
         "AK": {
           "state_name": "Alaska",
-          "fr24_count": 194,
+          "fr24_count": 196,
           "skycards_count": 195,
-          "difference": -1,
-          "added_airports": [],
+          "difference": 1,
+          "added_airports": [
+            {
+              "name": "Big Lake Airport",
+              "iata": "BGQ",
+              "icao": "PAGQ",
+              "placeCode": "US-AK",
+              "lid": "BGQ"
+            },
+            {
+              "name": "Akiachak Airport",
+              "iata": "KKI",
+              "icao": "PFZK",
+              "placeCode": "US-AK",
+              "lid": "Z13"
+            }
+          ],
           "removed_airports": [
             {
               "name": "Annette Island Airport",
@@ -3658,7 +3806,7 @@
               "placeCode": "US-AK"
             }
           ],
-          "added_count": 0,
+          "added_count": 2,
           "removed_count": 1
         },
         "CA": {
