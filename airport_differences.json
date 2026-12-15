@@ -1,9 +1,9 @@
 {
   "summary": {
     "total_countries_with_differences": 48,
-    "total_added_airports": 34,
+    "total_added_airports": 37,
     "total_removed_airports": 9,
-    "total_changed_airports": 130
+    "total_changed_airports": 132
   },
   "countries": {
     "BD": {
@@ -119,10 +119,35 @@
           "placeCode": "BR-MG"
         }
       ],
-      "changed_airports": [],
+      "changed_airports": [
+        {
+          "name": "Feijo Airport",
+          "iata": "FEJ",
+          "icao": "SNOU",
+          "placeCode": "BR-AM",
+          "changes": {
+            "icao": {
+              "old": "SWFJ",
+              "new": "SNOU"
+            }
+          }
+        },
+        {
+          "name": "Sao Luis International Airport",
+          "iata": "SLZ",
+          "icao": "SBSL",
+          "placeCode": "BR-MA",
+          "changes": {
+            "name": {
+              "old": "Sao Luis Airport",
+              "new": "Sao Luis International Airport"
+            }
+          }
+        }
+      ],
       "added_count": 0,
       "removed_count": 1,
-      "changed_count": 0,
+      "changed_count": 2,
       "states": {
         "MG": {
           "state_name": "Minas Gerais",
@@ -1696,10 +1721,23 @@
     "ID": {
       "country_name": "Indonesia",
       "iso_code": "ID",
-      "fr24_count": 158,
+      "fr24_count": 160,
       "skycards_count": 158,
-      "difference": 0,
-      "added_airports": [],
+      "difference": 2,
+      "added_airports": [
+        {
+          "name": "Kimam Airport",
+          "iata": "KMM",
+          "icao": "WAKJ",
+          "placeCode": "ID"
+        },
+        {
+          "name": "Wonreli John Becker Airport",
+          "iata": "KXS",
+          "icao": "WATQ",
+          "placeCode": "ID"
+        }
+      ],
       "removed_airports": [],
       "changed_airports": [
         {
@@ -2219,7 +2257,7 @@
           }
         }
       ],
-      "added_count": 0,
+      "added_count": 2,
       "removed_count": 0,
       "changed_count": 34
     },
@@ -3528,9 +3566,9 @@
     "US": {
       "country_name": "United States",
       "iso_code": "US",
-      "fr24_count": 1782,
+      "fr24_count": 1783,
       "skycards_count": 1779,
-      "difference": 3,
+      "difference": 4,
       "added_airports": [
         {
           "name": "Butler Memorial Airport",
@@ -3552,6 +3590,13 @@
           "icao": "KLSB",
           "placeCode": "US-NM",
           "lid": "LSB"
+        },
+        {
+          "name": "Mount Pleasant Regional Airport",
+          "iata": "MPS",
+          "icao": "KOSA",
+          "placeCode": "US-TX",
+          "lid": "OSA"
         },
         {
           "name": "Twentynine Palms Airport",
@@ -3595,7 +3640,7 @@
           }
         }
       ],
-      "added_count": 4,
+      "added_count": 5,
       "removed_count": 1,
       "changed_count": 1,
       "states": {
@@ -3682,6 +3727,24 @@
               "icao": "KLSB",
               "placeCode": "US-NM",
               "lid": "LSB"
+            }
+          ],
+          "removed_airports": [],
+          "added_count": 1,
+          "removed_count": 0
+        },
+        "TX": {
+          "state_name": "Texas",
+          "fr24_count": 125,
+          "skycards_count": 124,
+          "difference": 1,
+          "added_airports": [
+            {
+              "name": "Mount Pleasant Regional Airport",
+              "iata": "MPS",
+              "icao": "KOSA",
+              "placeCode": "US-TX",
+              "lid": "OSA"
             }
           ],
           "removed_airports": [],
