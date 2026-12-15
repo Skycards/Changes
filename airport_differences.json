@@ -1,7 +1,7 @@
 {
   "summary": {
-    "total_countries_with_differences": 53,
-    "total_added_airports": 48,
+    "total_countries_with_differences": 55,
+    "total_added_airports": 56,
     "total_removed_airports": 9,
     "total_changed_airports": 133
   },
@@ -151,10 +151,17 @@
     "BR": {
       "country_name": "Brazil",
       "iso_code": "BR",
-      "fr24_count": 294,
+      "fr24_count": 295,
       "skycards_count": 295,
-      "difference": -1,
-      "added_airports": [],
+      "difference": 0,
+      "added_airports": [
+        {
+          "name": "Fonte Boa Airport",
+          "iata": "FBA",
+          "icao": "SWOB",
+          "placeCode": "BR-AM"
+        }
+      ],
       "removed_airports": [
         {
           "name": "Januaria Airport",
@@ -189,10 +196,27 @@
           }
         }
       ],
-      "added_count": 0,
+      "added_count": 1,
       "removed_count": 1,
       "changed_count": 2,
       "states": {
+        "AM": {
+          "state_name": "Amazonas",
+          "fr24_count": 22,
+          "skycards_count": 21,
+          "difference": 1,
+          "added_airports": [
+            {
+              "name": "Fonte Boa Airport",
+              "iata": "FBA",
+              "icao": "SWOB",
+              "placeCode": "BR-AM"
+            }
+          ],
+          "removed_airports": [],
+          "added_count": 1,
+          "removed_count": 0
+        },
         "MG": {
           "state_name": "Minas Gerais",
           "fr24_count": 27,
@@ -273,6 +297,38 @@
           "iata": "ORP",
           "icao": "FBOR",
           "placeCode": "BW"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 3,
+      "removed_count": 0,
+      "changed_count": 0
+    },
+    "BZ": {
+      "country_name": "Belize",
+      "iso_code": "BZ",
+      "fr24_count": 15,
+      "skycards_count": 12,
+      "difference": 3,
+      "added_airports": [
+        {
+          "name": "Spanish Lookout Manatee Airport",
+          "iata": "MZE",
+          "icao": "MZSL",
+          "placeCode": "BZ"
+        },
+        {
+          "name": "Orange Walk Airport",
+          "iata": "ORZ",
+          "icao": "MZTH",
+          "placeCode": "BZ"
+        },
+        {
+          "name": "Silver Creek Airport",
+          "iata": "SVK",
+          "icao": "MZKT",
+          "placeCode": "BZ"
         }
       ],
       "removed_airports": [],
@@ -457,10 +513,17 @@
     "CN": {
       "country_name": "China",
       "iso_code": "CN",
-      "fr24_count": 268,
+      "fr24_count": 269,
       "skycards_count": 268,
-      "difference": 0,
-      "added_airports": [],
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Nanchang Yaohu Airport",
+          "iata": "YHJ",
+          "icao": "ZSYH",
+          "placeCode": "CN-JX"
+        }
+      ],
       "removed_airports": [],
       "changed_airports": [
         {
@@ -1580,9 +1643,28 @@
           }
         }
       ],
-      "added_count": 0,
+      "added_count": 1,
       "removed_count": 0,
-      "changed_count": 46
+      "changed_count": 46,
+      "states": {
+        "JX": {
+          "state_name": "Jiangxi",
+          "fr24_count": 9,
+          "skycards_count": 8,
+          "difference": 1,
+          "added_airports": [
+            {
+              "name": "Nanchang Yaohu Airport",
+              "iata": "YHJ",
+              "icao": "ZSYH",
+              "placeCode": "CN-JX"
+            }
+          ],
+          "removed_airports": [],
+          "added_count": 1,
+          "removed_count": 0
+        }
+      }
     },
     "DE": {
       "country_name": "Germany",
@@ -2526,10 +2608,17 @@
     "KE": {
       "country_name": "Kenya",
       "iso_code": "KE",
-      "fr24_count": 29,
+      "fr24_count": 30,
       "skycards_count": 29,
-      "difference": 0,
-      "added_airports": [],
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Maasai Mara Ol Seki Airport",
+          "iata": "OSJ",
+          "icao": "HKOY",
+          "placeCode": "KE"
+        }
+      ],
       "removed_airports": [],
       "changed_airports": [
         {
@@ -2572,7 +2661,7 @@
           }
         }
       ],
-      "added_count": 0,
+      "added_count": 1,
       "removed_count": 0,
       "changed_count": 2
     },
@@ -3144,6 +3233,26 @@
       "added_count": 0,
       "removed_count": 2,
       "changed_count": 1
+    },
+    "PA": {
+      "country_name": "Panama",
+      "iso_code": "PA",
+      "fr24_count": 13,
+      "skycards_count": 12,
+      "difference": 1,
+      "added_airports": [
+        {
+          "name": "Bahia Pinas Airport",
+          "iata": "BFQ",
+          "icao": "MPPI",
+          "placeCode": "PA"
+        }
+      ],
+      "removed_airports": [],
+      "changed_airports": [],
+      "added_count": 1,
+      "removed_count": 0,
+      "changed_count": 0
     },
     "PH": {
       "country_name": "Philippines",
@@ -3731,9 +3840,9 @@
     "US": {
       "country_name": "United States",
       "iso_code": "US",
-      "fr24_count": 1786,
+      "fr24_count": 1787,
       "skycards_count": 1779,
-      "difference": 7,
+      "difference": 8,
       "added_airports": [
         {
           "name": "Big Lake Airport",
@@ -3785,6 +3894,13 @@
           "lid": "OSA"
         },
         {
+          "name": "Port Lions Airport",
+          "iata": "ORI",
+          "icao": "PORI",
+          "placeCode": "US-AK",
+          "lid": "ORI"
+        },
+        {
           "name": "Twentynine Palms Airport",
           "iata": "TNP",
           "icao": "KTNP",
@@ -3826,15 +3942,15 @@
           }
         }
       ],
-      "added_count": 8,
+      "added_count": 9,
       "removed_count": 1,
       "changed_count": 1,
       "states": {
         "AK": {
           "state_name": "Alaska",
-          "fr24_count": 196,
+          "fr24_count": 197,
           "skycards_count": 195,
-          "difference": 1,
+          "difference": 2,
           "added_airports": [
             {
               "name": "Big Lake Airport",
@@ -3849,6 +3965,13 @@
               "icao": "PFZK",
               "placeCode": "US-AK",
               "lid": "Z13"
+            },
+            {
+              "name": "Port Lions Airport",
+              "iata": "ORI",
+              "icao": "PORI",
+              "placeCode": "US-AK",
+              "lid": "ORI"
             }
           ],
           "removed_airports": [
@@ -3859,7 +3982,7 @@
               "placeCode": "US-AK"
             }
           ],
-          "added_count": 2,
+          "added_count": 3,
           "removed_count": 1
         },
         "CA": {
