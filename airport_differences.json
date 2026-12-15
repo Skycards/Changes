@@ -1,7 +1,7 @@
 {
   "summary": {
     "total_countries_with_differences": 51,
-    "total_added_airports": 44,
+    "total_added_airports": 45,
     "total_removed_airports": 9,
     "total_changed_airports": 133
   },
@@ -30,7 +30,7 @@
           "changes": {
             "alt": {
               "old": 10,
-              "new": -14
+              "new": 5
             },
             "position": {
               "old": {
@@ -3685,9 +3685,9 @@
     "US": {
       "country_name": "United States",
       "iso_code": "US",
-      "fr24_count": 1785,
+      "fr24_count": 1786,
       "skycards_count": 1779,
-      "difference": 6,
+      "difference": 7,
       "added_airports": [
         {
           "name": "Big Lake Airport",
@@ -3716,6 +3716,13 @@
           "icao": "PFZK",
           "placeCode": "US-AK",
           "lid": "Z13"
+        },
+        {
+          "name": "Lyndonville Caledonia County Airport",
+          "iata": "LLX",
+          "icao": "KCDA",
+          "placeCode": "US-VT",
+          "lid": "CDA"
         },
         {
           "name": "Lordsburg Municipal Airport",
@@ -3773,7 +3780,7 @@
           }
         }
       ],
-      "added_count": 7,
+      "added_count": 8,
       "removed_count": 1,
       "changed_count": 1,
       "states": {
@@ -3893,6 +3900,24 @@
               "icao": "KOSA",
               "placeCode": "US-TX",
               "lid": "OSA"
+            }
+          ],
+          "removed_airports": [],
+          "added_count": 1,
+          "removed_count": 0
+        },
+        "VT": {
+          "state_name": "Vermont",
+          "fr24_count": 7,
+          "skycards_count": 6,
+          "difference": 1,
+          "added_airports": [
+            {
+              "name": "Lyndonville Caledonia County Airport",
+              "iata": "LLX",
+              "icao": "KCDA",
+              "placeCode": "US-VT",
+              "lid": "CDA"
             }
           ],
           "removed_airports": [],
