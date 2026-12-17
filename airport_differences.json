@@ -3893,11 +3893,15 @@
           }
         },
         {
-          "name": "Songwe Airport",
+          "name": "Mbeya Songwe Airport",
           "iata": "MBI",
           "icao": "HTGW",
           "placeCode": "TZ",
           "changes": {
+            "name": {
+              "old": "Songwe Airport",
+              "new": "Mbeya Songwe Airport"
+            },
             "alt": {
               "old": 5623,
               "new": 4420
